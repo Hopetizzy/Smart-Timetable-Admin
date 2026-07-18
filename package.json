@@ -1,0 +1,17 @@
+{
+  "name": "smart-timetable",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "convex:dev": "npx convex dev"
+  },
+  "dependencies": {
+    "convex": "^1.42.1"
+  }
+}

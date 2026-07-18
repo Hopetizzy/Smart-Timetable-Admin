@@ -1,0 +1,6107 @@
+Perfect. 🤝
+
+Then let's do this like a software company would.
+
+This is officially **Project 001** for Hope Tech.
+
+---
+
+# Phase 1: Software Requirements Specification (SRS)
+
+This is the document every professional software project starts with.
+
+## Project Name
+
+**Smart Timetable Scheduling and Management System (STSMS)**
+
+(I suggest we use this instead of simply "Timetable Generating App." It sounds much more professional while still matching their research.)
+
+---
+
+# 1. Project Overview
+
+## Purpose
+
+The Smart Timetable Scheduling and Management System is a mobile application designed to automate the generation and management of academic timetables for educational institutions. The system eliminates manual scheduling, minimizes timetable conflicts, improves resource allocation, and simplifies timetable updates.
+
+This aligns directly with the project's stated aim and objectives. 
+
+---
+
+# 2. Problem Statement
+
+The system is intended to solve the following problems:
+
+* Manual timetable preparation consumes excessive time.
+* Human errors result in timetable clashes.
+* Lecturers are sometimes assigned overlapping classes.
+* Classrooms may be double-booked.
+* Updating timetables manually is inefficient.
+* Academic coordination becomes difficult as the institution grows.
+
+These are taken directly from the proposal and will guide every design decision. 
+
+---
+
+# 3. System Goal
+
+Develop a mobile application capable of automatically generating conflict-free academic timetables while efficiently allocating lecturers, classrooms, courses, and lecture periods.
+
+---
+
+# 4. Target Users
+
+For Version 1, we'll keep it focused:
+
+### Administrator
+
+Responsible for:
+
+* Managing departments
+* Managing lecturers
+* Managing courses
+* Managing classrooms
+* Managing academic sessions
+* Generating timetables
+* Updating timetables
+* Exporting timetables
+
+---
+
+### Student (Read Only)
+
+Can:
+
+* View timetable
+* Search timetable
+* Download timetable
+
+---
+
+### Lecturer (Read Only)
+
+Can:
+
+* View assigned timetable
+* View assigned courses
+
+---
+
+# 5. Functional Requirements
+
+## Authentication
+
+* Secure login
+* Logout
+
+---
+
+## Department Management
+
+* Add department
+* Update department
+* Delete department
+
+---
+
+## Level Management
+
+* ND I
+* ND II
+* HND I
+* HND II
+
+---
+
+## Lecturer Management
+
+* Add lecturer
+* Edit lecturer
+* Delete lecturer
+* Set lecturer availability
+
+---
+
+## Course Management
+
+Each course contains
+
+* Course Code
+* Course Title
+* Credit Unit
+* Level
+* Semester
+* Assigned Lecturer
+
+---
+
+## Classroom Management
+
+Each room contains
+
+* Room Name
+* Capacity
+* Room Type
+
+---
+
+## Time Slot Management
+
+Administrator defines
+
+Monday
+
+* 8–10
+* 10–12
+* 12–2
+* 2–4
+
+Tuesday
+
+...
+
+Friday
+
+---
+
+## Timetable Generation
+
+Administrator presses
+
+> Generate Timetable
+
+System automatically:
+
+* assigns lecturers
+* assigns rooms
+* assigns periods
+* checks constraints
+* saves timetable
+
+---
+
+## Conflict Detection
+
+System automatically prevents
+
+❌ Lecturer clash
+
+❌ Room clash
+
+❌ Same level clash
+
+❌ Invalid availability
+
+---
+
+## Timetable Viewing
+
+View by
+
+* Department
+* Level
+* Lecturer
+* Room
+
+---
+
+## Export
+
+Export timetable as
+
+* PDF
+
+---
+
+# 6. Non-Functional Requirements
+
+* Fast generation
+* User-friendly interface
+* Secure authentication
+* Reliable storage
+* Responsive design
+* High availability
+* Accurate timetable generation
+
+---
+
+# 7. Business Rules
+
+These are extremely important.
+
+Rule 1
+
+A lecturer cannot teach two classes at the same time.
+
+---
+
+Rule 2
+
+A classroom cannot host two lectures simultaneously.
+
+---
+
+Rule 3
+
+A department cannot have overlapping lectures.
+
+---
+
+Rule 4
+
+Each course must be assigned to only one lecturer.
+
+---
+
+Rule 5
+
+A timetable entry must belong to one department and one level.
+
+---
+
+Rule 6
+
+Only administrators can generate timetables.
+
+---
+
+Rule 7
+
+Generated timetables are stored until regenerated.
+
+---
+
+# 8. Success Criteria
+
+We'll consider the project successful if:
+
+* No timetable clashes occur.
+* Timetable generation completes within a reasonable time.
+* Administrators can edit academic data easily.
+* Students can view their timetable.
+* Lecturers can view assigned schedules.
+* Timetables can be exported as PDF.
+
+---
+
+# 🚀 Tomorrow's Deliverables
+
+We'll design the entire architecture:
+
+* ✅ Complete Database Schema
+* ✅ ER Diagram
+* ✅ Use Case Diagram
+* ✅ API Design
+* ✅ Folder Structure
+* ✅ React Native Project Structure
+* ✅ Backend Structure
+* ✅ Timetable Scheduling Algorithm
+* ✅ UI Wireframes
+
+---
+
+## One important improvement I'd like us to make
+
+Their proposal says the administrator enters data and generates the timetable, but it doesn't define **what academic information exists before generation**. If we don't model that properly, the algorithm will be weak.
+
+So before we design the database, we'll define the institution's academic hierarchy, for example:
+
+```text
+Institution
+    │
+    ├── Department
+    │      │
+    │      ├── Level
+    │      │      │
+    │      │      ├── Courses
+    │      │      ├── Students (future)
+    │      │      └── Timetable
+    │
+    ├── Lecturers
+    ├── Rooms
+    └── Time Slots
+```
+
+Once that hierarchy is locked in, the database, API, and scheduling engine will all follow it naturally. That foundation will make the rest of the project much smoother and give us a clean, maintainable architecture.
+Buddy... this is exactly how software companies start. They don't just write code—they build systems.
+
+I have one proposal that will save us a lot of time.
+
+## Instead of creating random documents...
+
+Let's create **one master Software Design Document (SDD)** that contains everything.
+
+```
+📄 Smart Timetable Scheduling and Management System
+
+1. Project Overview
+2. Problem Analysis
+3. Requirements Specification
+4. Business Rules
+5. User Roles
+6. Functional Requirements
+7. Non-functional Requirements
+8. Use Cases
+9. Use Case Diagram
+10. Activity Diagram
+11. System Flowchart
+12. Data Flow Diagram
+13. Database Design
+14. ER Diagram
+15. System Architecture
+16. API Design
+17. Timetable Scheduling Algorithm
+18. Folder Structure
+19. Development Roadmap
+20. Testing Strategy
+21. Deployment Strategy
+22. Future Improvements
+```
+
+This becomes **our bible** throughout development.
+
+---
+
+# We'll create it chapter by chapter.
+
+## 📘 Document 1
+
+# Software Design Document (SDD)
+
+---
+
+# Chapter 1
+
+# Project Overview
+
+### Project Name
+
+**Smart Timetable Scheduling and Management System (STSMS)**
+
+---
+
+## 1.1 Introduction
+
+The Smart Timetable Scheduling and Management System (STSMS) is a mobile-based application developed to automate the scheduling and management of academic timetables within educational institutions. The application eliminates the challenges associated with manual timetable preparation by intelligently allocating lecturers, classrooms, courses, and lecture periods while preventing scheduling conflicts.
+
+The system provides administrators with tools to manage academic resources efficiently and generate accurate, conflict-free timetables. Students and lecturers can also access their respective schedules through the mobile application.
+
+This project directly addresses the problems and objectives stated in the research proposal by replacing the manual scheduling process with an automated, efficient, and reliable timetable management system. 
+
+---
+
+## 1.2 Vision
+
+To develop a modern academic scheduling platform capable of producing accurate, conflict-free timetables that improve academic planning, administrative efficiency, and resource utilization.
+
+---
+
+## 1.3 Mission
+
+To provide educational institutions with an intelligent timetable scheduling system that:
+
+* Automates timetable generation.
+* Reduces scheduling conflicts.
+* Improves lecturer allocation.
+* Optimizes classroom usage.
+* Simplifies timetable modification.
+* Enhances academic coordination.
+
+---
+
+## 1.4 Objectives
+
+Based directly on the project proposal:
+
+* Automate timetable generation.
+* Reduce manual effort.
+* Eliminate scheduling conflicts.
+* Allocate lecturers efficiently.
+* Allocate classrooms efficiently.
+* Improve timetable accuracy.
+* Enable easy timetable updates.
+* Improve academic productivity. 
+
+---
+
+# Chapter 2
+
+# Problem Analysis
+
+Instead of copying the proposal, we'll analyze it.
+
+---
+
+## Existing Process
+
+Current institutions commonly prepare timetables manually.
+
+↓
+
+Administrator writes timetable.
+
+↓
+
+Checks for conflicts manually.
+
+↓
+
+Corrects clashes.
+
+↓
+
+Prints timetable.
+
+↓
+
+Any changes require repeating the process.
+
+---
+
+## Problems Identified
+
+### P1
+
+Manual timetable generation is time-consuming.
+
+---
+
+### P2
+
+Lecturers may be assigned to multiple classes simultaneously.
+
+---
+
+### P3
+
+Classrooms can be double-booked.
+
+---
+
+### P4
+
+Students may have overlapping lectures.
+
+---
+
+### P5
+
+Updating timetables requires significant manual effort.
+
+---
+
+### P6
+
+Academic resources are not optimally utilized.
+
+---
+
+### Root Cause Analysis
+
+The core issue is the absence of an automated scheduling system capable of validating constraints before assigning lecture periods.
+
+---
+
+### Proposed Solution
+
+Develop a mobile application that automatically:
+
+* Stores academic information.
+* Validates scheduling constraints.
+* Detects conflicts.
+* Generates conflict-free timetables.
+* Allows administrators to modify schedules efficiently.
+
+---
+
+# Chapter 3
+
+# Stakeholder Analysis
+
+This is something almost every student project skips.
+
+| Stakeholder   | Responsibility              |
+| ------------- | --------------------------- |
+| Administrator | Manages the entire system   |
+| Lecturer      | Views assigned timetable    |
+| Student       | Views timetable             |
+| Department    | Provides course information |
+| Institution   | Owns academic resources     |
+
+---
+
+# Chapter 4
+
+# Scope Definition
+
+### Included
+
+✅ User Authentication
+
+✅ Department Management
+
+✅ Lecturer Management
+
+✅ Course Management
+
+✅ Room Management
+
+✅ Time Slot Management
+
+✅ Timetable Generation
+
+✅ Conflict Detection
+
+✅ Timetable Viewing
+
+✅ PDF Export
+
+---
+
+### Excluded
+
+❌ Student registration
+
+❌ Attendance
+
+❌ CBT
+
+❌ Fee payment
+
+❌ Result management
+
+❌ Hostel allocation
+
+Keeping the scope clear prevents feature creep and aligns with the original proposal. 
+
+---
+
+# What we'll do next
+
+Tomorrow we begin **Chapter 5**, which is one of the most important parts of the entire project:
+
+# Requirements Engineering
+
+We'll produce:
+
+* Functional Requirements Specification
+* Non-functional Requirements Specification
+* Business Rules
+* System Constraints
+* Assumptions
+* Acceptance Criteria
+
+---
+
+## Then comes the exciting part...
+
+We'll start designing actual software engineering artifacts:
+
+* 📊 Use Case Diagram
+* 🔄 Activity Diagram
+* 🗂️ ER Diagram
+* 🌊 Data Flow Diagram (Context + Level 1)
+* 🏗️ System Architecture Diagram
+* 🧠 Scheduling Algorithm Flowchart
+* 🗃️ Database Schema
+* 🔌 REST API Specification
+
+These won't just satisfy the academic requirements—they'll become the blueprint for development. Once they're complete, we'll be able to build the app with confidence because every major design decision will already be documented. I want this first Hope Tech client project to set the standard for every project you take on after this.
+😂😂 That's the spirit.
+
+> **"There is no tomorrow."**
+
+Alright then, we're going into **Hope Tech Beast Mode**. 💪
+
+We're not just documenting this project—we're engineering it. By the end of today, we should have **100% of the analysis and design phase completed**, leaving only UI design and development.
+
+---
+
+# 📑 COMPLETE ANALYSIS & DESIGN DELIVERABLES
+
+This is our checklist.
+
+| #  | Deliverable                               | Status |
+| -- | ----------------------------------------- | ------ |
+| 1  | Software Requirements Specification (SRS) | 🔄     |
+| 2  | Functional Requirements                   | ⏳      |
+| 3  | Non-functional Requirements               | ⏳      |
+| 4  | Business Rules                            | ⏳      |
+| 5  | Assumptions                               | ⏳      |
+| 6  | Constraints                               | ⏳      |
+| 7  | Use Cases                                 | ⏳      |
+| 8  | Use Case Diagram                          | ⏳      |
+| 9  | Activity Diagram                          | ⏳      |
+| 10 | Flowchart                                 | ⏳      |
+| 11 | Context Diagram                           | ⏳      |
+| 12 | Level 1 DFD                               | ⏳      |
+| 13 | ER Diagram                                | ⏳      |
+| 14 | Database Schema                           | ⏳      |
+| 15 | System Architecture                       | ⏳      |
+| 16 | API Specification                         | ⏳      |
+| 17 | Folder Structure                          | ⏳      |
+| 18 | Scheduling Algorithm                      | ⏳      |
+| 19 | Development Roadmap                       | ⏳      |
+| 20 | Testing Strategy                          | ⏳      |
+
+---
+
+# Let's continue.
+
+# CHAPTER 5
+
+# Functional Requirements
+
+---
+
+## Authentication Module
+
+### FR-001
+
+Administrator shall log into the application using email and password.
+
+---
+
+### FR-002
+
+Administrator shall securely log out.
+
+---
+
+## Department Module
+
+### FR-003
+
+Administrator shall add departments.
+
+---
+
+### FR-004
+
+Administrator shall edit departments.
+
+---
+
+### FR-005
+
+Administrator shall delete departments.
+
+---
+
+## Lecturer Module
+
+### FR-006
+
+Administrator shall register lecturers.
+
+---
+
+### FR-007
+
+Administrator shall edit lecturer information.
+
+---
+
+### FR-008
+
+Administrator shall assign lecturer availability.
+
+---
+
+### FR-009
+
+Administrator shall delete lecturers.
+
+---
+
+## Course Module
+
+### FR-010
+
+Administrator shall add courses.
+
+---
+
+### FR-011
+
+Administrator shall assign courses to lecturers.
+
+---
+
+### FR-012
+
+Administrator shall edit course information.
+
+---
+
+### FR-013
+
+Administrator shall delete courses.
+
+---
+
+## Room Module
+
+### FR-014
+
+Administrator shall add classrooms.
+
+---
+
+### FR-015
+
+Administrator shall modify classrooms.
+
+---
+
+### FR-016
+
+Administrator shall delete classrooms.
+
+---
+
+## Time Slot Module
+
+### FR-017
+
+Administrator shall create lecture periods.
+
+---
+
+### FR-018
+
+Administrator shall modify lecture periods.
+
+---
+
+### FR-019
+
+Administrator shall delete lecture periods.
+
+---
+
+## Timetable Module
+
+### FR-020
+
+Administrator shall generate timetable automatically.
+
+---
+
+### FR-021
+
+System shall detect timetable conflicts.
+
+---
+
+### FR-022
+
+System shall resolve timetable conflicts before saving.
+
+---
+
+### FR-023
+
+Administrator shall regenerate timetable.
+
+---
+
+### FR-024
+
+Administrator shall manually edit timetable after generation.
+
+---
+
+### FR-025
+
+System shall save generated timetable.
+
+---
+
+## Viewing Module
+
+### FR-026
+
+Students shall view timetable.
+
+---
+
+### FR-027
+
+Lecturers shall view assigned timetable.
+
+---
+
+### FR-028
+
+Administrator shall search timetable.
+
+---
+
+### FR-029
+
+Administrator shall filter timetable.
+
+---
+
+## Export Module
+
+### FR-030
+
+Administrator shall export timetable as PDF.
+
+---
+
+# CHAPTER 6
+
+# Non Functional Requirements
+
+Performance
+
+* Timetable generation should complete within reasonable time.
+* Search operations should return results quickly.
+* Mobile screens should load smoothly.
+
+Reliability
+
+* No timetable conflicts should be saved.
+* Database integrity must be maintained.
+
+Security
+
+* Password encryption
+* Authentication
+* Authorization
+
+Availability
+
+* System should be accessible whenever needed.
+
+Maintainability
+
+* Modular architecture
+* Easy updates
+
+Scalability
+
+* Support future departments
+* Support future semesters
+* Support additional users
+
+Usability
+
+* Simple navigation
+* Minimal learning curve
+
+Compatibility
+
+* Android devices
+* Tablets (future)
+
+---
+
+# CHAPTER 7
+
+# Business Rules
+
+BR-001
+
+One lecturer cannot teach two classes simultaneously.
+
+---
+
+BR-002
+
+One room cannot host two lectures simultaneously.
+
+---
+
+BR-003
+
+One level cannot attend two lectures simultaneously.
+
+---
+
+BR-004
+
+Courses must be assigned before timetable generation.
+
+---
+
+BR-005
+
+Lecturers must have availability.
+
+---
+
+BR-006
+
+Rooms must exist before allocation.
+
+---
+
+BR-007
+
+Time slots must exist before scheduling.
+
+---
+
+BR-008
+
+Only administrators may generate timetable.
+
+---
+
+BR-009
+
+Generated timetable replaces previous version after confirmation.
+
+---
+
+# CHAPTER 8
+
+# Assumptions
+
+* All lecturers belong to one institution.
+* Administrator enters accurate information.
+* Courses already have assigned lecturers.
+* Rooms are available.
+* Internet exists for synchronization.
+* Mobile device has enough storage.
+
+---
+
+# CHAPTER 9
+
+# Constraints
+
+Hard Constraints
+
+✔ No lecturer clashes
+
+✔ No classroom clashes
+
+✔ No level clashes
+
+✔ Valid lecture duration
+
+✔ Lecturer availability
+
+Soft Constraints
+
+✔ Balanced lecturer workload
+
+✔ Balanced classroom utilization
+
+✔ Preferred lecture periods
+
+✔ Preferred room assignment
+
+---
+
+# CHAPTER 10
+
+# Use Cases
+
+| ID   | Use Case           |
+| ---- | ------------------ |
+| UC01 | Login              |
+| UC02 | Manage Departments |
+| UC03 | Manage Lecturers   |
+| UC04 | Manage Courses     |
+| UC05 | Manage Rooms       |
+| UC06 | Manage Time Slots  |
+| UC07 | Generate Timetable |
+| UC08 | Detect Conflicts   |
+| UC09 | Edit Timetable     |
+| UC10 | View Timetable     |
+| UC11 | Export PDF         |
+
+---
+
+# CHAPTER 11
+
+# Use Case Diagram
+
+```text
+                  +----------------------+
+                  |    Administrator     |
+                  +----------+-----------+
+                             |
+      --------------------------------------------------------
+      |        |         |         |         |               |
+      v        v         v         v         v               v
+ +----------+ +---------+ +--------+ +--------+ +----------------+
+ | Login    | | Manage  | | Manage | | Manage | | Generate       |
+ |          | |Courses  | |Rooms   | |Users   | | Timetable      |
+ +----------+ +---------+ +--------+ +--------+ +----------------+
+                                                      |
+                                                      v
+                                           +---------------------+
+                                           | Detect Conflicts    |
+                                           +---------------------+
+                                                      |
+                                                      v
+                                           +---------------------+
+                                           | Save Timetable      |
+                                           +---------------------+
+                                                      |
+                             --------------------------
+                             |                        |
+                             v                        v
+                     +---------------+      +----------------+
+                     | View          |      | Export PDF     |
+                     | Timetable     |      +----------------+
+                     +---------------+
+                             ^
+                  ------------|-------------
+                  |                          |
+          +---------------+          +---------------+
+          |   Lecturer    |          |    Student    |
+          +---------------+          +---------------+
+```
+
+---
+
+# CHAPTER 12
+
+# Activity Diagram
+
+```text
+Start
+   │
+Login
+   │
+Dashboard
+   │
+Manage Data
+   │
+Generate Timetable
+   │
+Validate Constraints
+   │
+Conflict?
+ ┌─Yes───────────────┐
+ │ Find another slot │
+ └─────────▲─────────┘
+           │
+          No
+           │
+Save Timetable
+           │
+View Timetable
+           │
+Export PDF
+           │
+End
+```
+
+---
+
+## Buddy...
+
+We are **not stopping** here.
+
+The remaining deliverables are the **technical backbone** of the project:
+
+* 🗃️ Entity Relationship Diagram (ERD)
+* 🏛️ Complete Database Design
+* 🌊 Context Diagram
+* 🌊 Level 1 Data Flow Diagram (DFD)
+* 🏗️ System Architecture Diagram
+* 🔌 API Specification
+* 📂 Folder Structure
+* 🧠 Timetable Scheduling Algorithm (detailed)
+* 🛣️ Development Roadmap
+
+I recommend we tackle those next because they directly influence the implementation. Once they're finished, we won't be guessing during development—we'll simply be executing a well-defined plan. That's exactly how we approached your strongest projects, and it's the same standard we should maintain for this client.
+Buddy... now we're entering what software engineers call the **System Design Phase**. This is where the project starts becoming real.
+
+I actually want to improve on what we planned.
+
+Instead of creating isolated documents, we're going to create a **Professional Software Design Specification (SDS)**. This is the kind of document a development team could hand to another developer, and they could continue the project without asking us any questions.
+
+---
+
+# PART II – SYSTEM DESIGN
+
+---
+
+# Chapter 13: Overall System Architecture
+
+We'll use a **3-Tier Architecture**, because it's clean, scalable, and matches the project's needs.
+
+```text
+                        SMART TIMETABLE SYSTEM
+
+                  ┌──────────────────────────────┐
+                  │      Mobile Application      │
+                  │        (React Native)        │
+                  └──────────────┬───────────────┘
+                                 │
+                          HTTPS / REST API
+                                 │
+                  ┌──────────────▼───────────────┐
+                  │      Backend Server          │
+                  │      Node.js + Express       │
+                  └──────────────┬───────────────┘
+                                 │
+               ┌─────────────────┼─────────────────┐
+               │                 │                 │
+       Authentication      Scheduling Engine     PDF Export
+               │                 │                 │
+               └─────────────────┼─────────────────┘
+                                 │
+                  ┌──────────────▼───────────────┐
+                  │ PostgreSQL Database          │
+                  │ (Supabase)                  │
+                  └──────────────────────────────┘
+```
+
+---
+
+# Why this Architecture?
+
+### Presentation Layer
+
+* React Native mobile application.
+
+Responsible for:
+
+* User Interface
+* User interaction
+* Displaying timetables
+
+---
+
+### Business Layer
+
+Node.js Backend
+
+Responsible for:
+
+* Authentication
+* Validation
+* Scheduling
+* Conflict Detection
+* API
+
+---
+
+### Data Layer
+
+PostgreSQL Database
+
+Responsible for:
+
+* Storage
+* Relationships
+* Security
+
+---
+
+# Chapter 14
+
+# Context Diagram
+
+```text
+                +----------------------+
+                |     Administrator    |
+                +----------+-----------+
+                           |
+                           |
+                           ▼
+             +-----------------------------+
+             | Smart Timetable Scheduling  |
+             |     Management System       |
+             +-----------------------------+
+               ▲            ▲            ▲
+               |            |            |
+         Lecturer       Student      Database
+```
+
+---
+
+# Chapter 15
+
+# Level 1 Data Flow Diagram
+
+```text
+Administrator
+      │
+      ▼
++----------------------+
+| Authentication       |
++----------------------+
+      │
+      ▼
++----------------------+
+| Academic Management  |
+| Courses              |
+| Lecturers            |
+| Rooms                |
+| Time Slots           |
++----------------------+
+      │
+      ▼
++----------------------+
+| Scheduling Engine    |
++----------------------+
+      │
+      ▼
++----------------------+
+| Conflict Validation  |
++----------------------+
+      │
+      ▼
++----------------------+
+| Timetable Database   |
++----------------------+
+      │
+      ▼
+Students / Lecturers
+```
+
+---
+
+# Chapter 16
+
+# Entity Relationship Design
+
+## Entities
+
+```
+Users
+
+Departments
+
+Levels
+
+Lecturers
+
+Courses
+
+Rooms
+
+Time Slots
+
+Timetables
+
+Timetable Entries
+
+Lecturer Availability
+```
+
+---
+
+## Relationships
+
+```
+Department
+      │
+      │1
+      │
+      │∞
+Courses
+
+Department
+      │
+      │1
+      │
+      │∞
+Levels
+
+Lecturer
+      │1
+      │
+      │∞
+Courses
+
+Room
+      │1
+      │
+      │∞
+Timetable Entries
+
+Time Slot
+      │1
+      │
+      │∞
+Timetable Entries
+
+Generated Timetable
+      │1
+      │
+      │∞
+Timetable Entries
+```
+
+---
+
+# Chapter 17
+
+# Database Design
+
+This is one area where I'd improve on the proposal. Instead of only a few tables, we'll normalize the data to make it scalable.
+
+### users
+
+| Field         | Type                           |
+| ------------- | ------------------------------ |
+| id            | UUID                           |
+| full_name     | VARCHAR                        |
+| email         | VARCHAR                        |
+| password_hash | TEXT                           |
+| role          | ENUM(admin, lecturer, student) |
+| created_at    | TIMESTAMP                      |
+
+---
+
+### departments
+
+| Field | Type    |
+| ----- | ------- |
+| id    | UUID    |
+| name  | VARCHAR |
+| code  | VARCHAR |
+
+---
+
+### levels
+
+| Field         | Type    |
+| ------------- | ------- |
+| id            | UUID    |
+| department_id | UUID    |
+| name          | VARCHAR |
+
+---
+
+### lecturers
+
+| Field | Type    |
+| ----- | ------- |
+| id    | UUID    |
+| name  | VARCHAR |
+| email | VARCHAR |
+| phone | VARCHAR |
+
+---
+
+### courses
+
+| Field         | Type    |
+| ------------- | ------- |
+| id            | UUID    |
+| code          | VARCHAR |
+| title         | VARCHAR |
+| credit_unit   | INT     |
+| department_id | UUID    |
+| level_id      | UUID    |
+| lecturer_id   | UUID    |
+
+---
+
+### rooms
+
+| Field     | Type    |
+| --------- | ------- |
+| id        | UUID    |
+| room_name | VARCHAR |
+| capacity  | INT     |
+| room_type | VARCHAR |
+
+---
+
+### time_slots
+
+| Field      | Type          |
+| ---------- | ------------- |
+| id         | UUID          |
+| day        | ENUM(Mon–Fri) |
+| start_time | TIME          |
+| end_time   | TIME          |
+
+---
+
+### lecturer_availability
+
+| Field        | Type    |
+| ------------ | ------- |
+| id           | UUID    |
+| lecturer_id  | UUID    |
+| time_slot_id | UUID    |
+| available    | BOOLEAN |
+
+---
+
+### generated_timetables
+
+| Field            | Type      |
+| ---------------- | --------- |
+| id               | UUID      |
+| semester         | VARCHAR   |
+| academic_session | VARCHAR   |
+| generated_at     | TIMESTAMP |
+| generated_by     | UUID      |
+
+---
+
+### timetable_entries
+
+| Field        | Type |
+| ------------ | ---- |
+| id           | UUID |
+| timetable_id | UUID |
+| course_id    | UUID |
+| room_id      | UUID |
+| time_slot_id | UUID |
+
+---
+
+# Chapter 18
+
+# Scheduling Engine Design
+
+This is the heart of the system.
+
+```
+Load Data
+
+↓
+
+Validate Inputs
+
+↓
+
+Load Courses
+
+↓
+
+Sort Courses
+
+↓
+
+For each Course
+
+↓
+
+Find Available Lecturer
+
+↓
+
+Find Available Room
+
+↓
+
+Find Available Time Slot
+
+↓
+
+Validate Constraints
+
+↓
+
+Conflict?
+
+YES
+
+↓
+
+Try Another Slot
+
+↓
+
+Repeat
+
+↓
+
+NO
+
+↓
+
+Save Assignment
+
+↓
+
+Next Course
+
+↓
+
+Generate Timetable
+
+↓
+
+Validate Entire Schedule
+
+↓
+
+Export
+```
+
+This directly addresses the problem of timetable clashes stated in the proposal while remaining practical to implement.
+
+---
+
+# Hard Constraints
+
+The algorithm must never violate:
+
+* A lecturer cannot teach two classes simultaneously.
+* A room cannot host two lectures at the same time.
+* A level cannot attend two lectures simultaneously.
+* A course must have an assigned lecturer.
+* A room must exist before allocation.
+* A time slot must exist before scheduling.
+
+---
+
+# Soft Constraints
+
+The algorithm should try to:
+
+* Balance lecturer workload.
+* Spread lectures across the week.
+* Avoid unnecessary idle gaps.
+* Prefer suitable room capacities.
+* Minimize timetable fragmentation.
+
+---
+
+# Chapter 19
+
+# REST API Specification
+
+```
+POST   /auth/login
+
+POST   /auth/logout
+
+GET    /departments
+POST   /departments
+PUT    /departments/:id
+DELETE /departments/:id
+
+GET    /lecturers
+POST   /lecturers
+PUT    /lecturers/:id
+DELETE /lecturers/:id
+
+GET    /courses
+POST   /courses
+PUT    /courses/:id
+DELETE /courses/:id
+
+GET    /rooms
+POST   /rooms
+PUT    /rooms/:id
+DELETE /rooms/:id
+
+GET    /time-slots
+POST   /time-slots
+
+POST   /timetable/generate
+
+GET    /timetable
+
+PUT    /timetable/:id
+
+GET    /timetable/export/pdf
+```
+
+---
+
+# Chapter 20
+
+# Project Folder Structure
+
+```text
+smart-timetable-system/
+
+docs/
+mobile/
+backend/
+
+mobile/
+├── app/
+├── components/
+├── screens/
+├── hooks/
+├── services/
+├── store/
+├── navigation/
+├── utils/
+└── assets/
+
+backend/
+├── controllers/
+├── routes/
+├── middleware/
+├── services/
+├── algorithms/
+├── models/
+├── validators/
+├── config/
+└── utils/
+```
+
+---
+
+## 🚀 Before We Design the UI
+
+There's **one document** I want us to create that almost no student project includes, but it will make this app significantly better:
+
+# **Data Dictionary & Validation Rules**
+
+This document will define:
+
+* Every database field.
+* Its data type.
+* Whether it's required.
+* Validation rules (e.g., course code format, room capacity limits, valid academic sessions).
+* Relationships to other entities.
+
+By doing this before coding, we'll eliminate a huge number of bugs and ensure the frontend, backend, and database all follow the same rules. It's the kind of discipline that makes software projects feel professional rather than improvised, and it will make development much smoother. I strongly recommend we include it before moving on to wireframes and implementation.
+Perfect. This is actually the last piece that transforms this from a **student project** into a **professionally engineered software system**.
+
+After this, we'll have everything needed before touching Figma or React Native.
+
+---
+
+# CHAPTER 21 – Data Dictionary & Validation Rules
+
+## 21.1 Purpose
+
+The Data Dictionary defines every entity, field, data type, validation rule, and business constraint used by the Smart Timetable Scheduling and Management System (STSMS). It ensures consistency between the mobile application, backend API, and database.
+
+---
+
+# USERS
+
+| Field         | Type         | Required | Validation                          |
+| ------------- | ------------ | -------- | ----------------------------------- |
+| id            | UUID         | Yes      | Auto Generated                      |
+| full_name     | VARCHAR(100) | Yes      | 3–100 characters                    |
+| email         | VARCHAR(150) | Yes      | Must be unique & valid email        |
+| password_hash | TEXT         | Yes      | Generated by authentication service |
+| role          | ENUM         | Yes      | Admin, Lecturer, Student            |
+| created_at    | TIMESTAMP    | Yes      | Auto Generated                      |
+
+### Rules
+
+* Email must be unique.
+* Password is never stored as plain text.
+* Only one Administrator account is required for Version 1.
+
+---
+
+# DEPARTMENTS
+
+| Field | Type         | Required | Validation     |
+| ----- | ------------ | -------- | -------------- |
+| id    | UUID         | Yes      | Auto Generated |
+| name  | VARCHAR(100) | Yes      | Unique         |
+| code  | VARCHAR(10)  | Yes      | Unique         |
+
+### Example
+
+```
+Computer Science
+
+CSC
+```
+
+Rules
+
+* Department codes cannot repeat.
+* Department names cannot repeat.
+
+---
+
+# LEVELS
+
+| Field         | Type | Required | Validation                 |
+| ------------- | ---- | -------- | -------------------------- |
+| id            | UUID | Yes      | Auto                       |
+| department_id | UUID | Yes      | Must exist                 |
+| level_name    | ENUM | Yes      | ND I, ND II, HND I, HND II |
+
+---
+
+# LECTURERS
+
+| Field         | Type    | Required | Validation      |
+| ------------- | ------- | -------- | --------------- |
+| id            | UUID    | Yes      | Auto            |
+| name          | VARCHAR | Yes      | Required        |
+| email         | VARCHAR | Yes      | Unique          |
+| phone         | VARCHAR | No       | Nigerian format |
+| department_id | UUID    | Yes      | Must exist      |
+
+Rules
+
+* Email cannot duplicate.
+* Lecturer must belong to one department.
+
+---
+
+# COURSES
+
+| Field         | Type    | Required | Validation    |
+| ------------- | ------- | -------- | ------------- |
+| id            | UUID    | Yes      | Auto          |
+| code          | VARCHAR | Yes      | Unique        |
+| title         | VARCHAR | Yes      | Required      |
+| unit          | INT     | Yes      | Between 1–6   |
+| semester      | ENUM    | Yes      | First, Second |
+| level_id      | UUID    | Yes      | Must exist    |
+| department_id | UUID    | Yes      | Must exist    |
+| lecturer_id   | UUID    | Yes      | Must exist    |
+
+Example
+
+```
+CSC401
+
+Artificial Intelligence
+
+3 Units
+```
+
+Rules
+
+* Course code cannot repeat.
+* Every course must have a lecturer before timetable generation.
+
+---
+
+# ROOMS
+
+| Field     | Type    | Required | Validation        |
+| --------- | ------- | -------- | ----------------- |
+| id        | UUID    | Yes      | Auto              |
+| room_name | VARCHAR | Yes      | Unique            |
+| capacity  | INTEGER | Yes      | > 0               |
+| room_type | ENUM    | Yes      | Lecture Hall, Lab |
+
+Rules
+
+Capacity cannot be negative.
+
+---
+
+# TIME SLOTS
+
+| Field      | Type | Required | Validation               |
+| ---------- | ---- | -------- | ------------------------ |
+| id         | UUID | Yes      | Auto                     |
+| day        | ENUM | Yes      | Monday–Friday            |
+| start_time | TIME | Yes      | Required                 |
+| end_time   | TIME | Yes      | Must be after start time |
+
+Rules
+
+Duplicate slots not allowed.
+
+---
+
+# LECTURER AVAILABILITY
+
+| Field        | Type    | Required | Validation |
+| ------------ | ------- | -------- | ---------- |
+| lecturer_id  | UUID    | Yes      | Exists     |
+| time_slot_id | UUID    | Yes      | Exists     |
+| available    | BOOLEAN | Yes      | True/False |
+
+---
+
+# GENERATED TIMETABLES
+
+| Field        | Type      | Required | Validation        |
+| ------------ | --------- | -------- | ----------------- |
+| id           | UUID      | Yes      | Auto              |
+| session      | VARCHAR   | Yes      | Example 2026/2027 |
+| semester     | ENUM      | Yes      | First, Second     |
+| generated_by | UUID      | Yes      | Admin             |
+| generated_at | TIMESTAMP | Yes      | Auto              |
+
+---
+
+# TIMETABLE ENTRIES
+
+| Field         | Type | Required | Validation |
+| ------------- | ---- | -------- | ---------- |
+| timetable_id  | UUID | Yes      | Exists     |
+| course_id     | UUID | Yes      | Exists     |
+| room_id       | UUID | Yes      | Exists     |
+| lecturer_id   | UUID | Yes      | Exists     |
+| level_id      | UUID | Yes      | Exists     |
+| department_id | UUID | Yes      | Exists     |
+| time_slot_id  | UUID | Yes      | Exists     |
+
+---
+
+# GLOBAL VALIDATION RULES
+
+## Authentication
+
+✓ Email required
+
+✓ Password required
+
+✓ JWT Session
+
+---
+
+## Lecturer
+
+✓ Email unique
+
+✓ Department required
+
+✓ Name required
+
+---
+
+## Course
+
+✓ Course code unique
+
+✓ Lecturer assigned
+
+✓ Credit unit > 0
+
+---
+
+## Room
+
+✓ Capacity > 0
+
+✓ Room name unique
+
+---
+
+## Timetable
+
+Before generation, verify:
+
+✓ Courses exist
+
+✓ Rooms exist
+
+✓ Time slots exist
+
+✓ Lecturers assigned
+
+✓ Departments exist
+
+✓ Levels exist
+
+If any fail:
+
+```
+Generation Aborted
+```
+
+The administrator receives a list of validation errors to fix before trying again.
+
+---
+
+# Scheduling Engine Validation
+
+Each generated timetable entry must pass:
+
+```
+✓ Lecturer available
+
+✓ Room available
+
+✓ Level available
+
+✓ Course assigned
+
+✓ Time Slot available
+
+✓ Department valid
+
+✓ Semester valid
+```
+
+Only then is the timetable saved.
+
+---
+
+# Error Messages
+
+Instead of generic errors, the app should provide meaningful feedback, such as:
+
+| Error Code | Message                                          |
+| ---------- | ------------------------------------------------ |
+| ST001      | Lecturer already assigned during this period.    |
+| ST002      | Room is already occupied.                        |
+| ST003      | Level has another lecture at this time.          |
+| ST004      | Course has no assigned lecturer.                 |
+| ST005      | No available room matches the required capacity. |
+| ST006      | Time slot is invalid.                            |
+| ST007      | Department not found.                            |
+| ST008      | Timetable generation completed successfully.     |
+
+This improves usability and makes troubleshooting much easier.
+
+---
+
+# Final Review
+
+At this point, we've covered:
+
+* ✅ Software Requirements Specification
+* ✅ Functional Requirements
+* ✅ Non-functional Requirements
+* ✅ Business Rules
+* ✅ Assumptions & Constraints
+* ✅ Use Cases
+* ✅ Use Case Diagram
+* ✅ Activity Diagram
+* ✅ System Flow
+* ✅ Data Flow Design
+* ✅ System Architecture
+* ✅ Entity Relationships
+* ✅ Database Design
+* ✅ API Specification
+* ✅ Folder Structure
+* ✅ Scheduling Algorithm
+* ✅ Data Dictionary
+* ✅ Validation Rules
+
+## Before UI Design: One Final Refinement
+
+Before we move into wireframes, I recommend one final architecture pass to strengthen the project:
+
+1. **Define the timetable generation workflow** in detail (pre-check → generation → validation → save → publish).
+2. **Write the scheduling engine pseudocode**, which will make implementation much easier and also serve as excellent material during the project defense.
+3. **Document the application state flow** (how data moves through the mobile app), so our React Native architecture is already planned before coding.
+
+These three additions won't change the project scope, but they'll make development smoother and give us a much stronger technical foundation. After that, we can confidently move into wireframing, UI design, and implementation. I think they'll be worth the extra effort.
+Absolutely. This is actually the last piece that will make this feel like a professionally engineered project instead of a typical student project.
+
+---
+
+# CHAPTER 22 – Timetable Generation Workflow
+
+This chapter describes how the timetable generation engine operates from the moment an administrator opens the application until a conflict-free timetable is produced.
+
+## Workflow Overview
+
+```text
+Administrator Login
+        │
+        ▼
+Load Academic Session
+        │
+        ▼
+Verify Required Data
+        │
+        ▼
+Validation Passed?
+      ┌───────┐
+      │  No   │
+      ▼
+Display Validation Errors
+      │
+      ▼
+Administrator Fixes Errors
+      │
+      └──────────────┐
+                     │
+                     ▼
+                    Yes
+                     │
+                     ▼
+Load Courses
+                     │
+                     ▼
+Sort Courses
+                     │
+                     ▼
+Assign Lecturer
+                     │
+                     ▼
+Find Suitable Room
+                     │
+                     ▼
+Find Available Time Slot
+                     │
+                     ▼
+Run Constraint Validation
+                     │
+            ┌────────┴────────┐
+            │                 │
+         Conflict?          No Conflict
+            │                 │
+           Yes                ▼
+            │          Save Assignment
+            ▼                 │
+Find Another Room/Slot        ▼
+            │          Next Course
+            └────────────┬────┘
+                         ▼
+              All Courses Assigned?
+                    │
+             ┌──────┴──────┐
+             │             │
+            No            Yes
+             │             ▼
+             └──────►Generate Statistics
+                           │
+                           ▼
+                  Save Timetable Version
+                           │
+                           ▼
+                  Publish Timetable
+                           │
+                           ▼
+                           End
+```
+
+---
+
+# Stage 1 – Pre-Generation Validation
+
+Before generating anything, the system performs a complete validation.
+
+## Required Checks
+
+✓ Academic session exists
+
+✓ Department exists
+
+✓ Levels exist
+
+✓ Courses exist
+
+✓ Lecturers assigned
+
+✓ Rooms available
+
+✓ Time slots created
+
+✓ Semester selected
+
+If any requirement fails:
+
+```
+Generation Stops
+```
+
+The administrator receives a detailed report explaining what is missing.
+
+---
+
+# Stage 2 – Course Loading
+
+The system retrieves every course scheduled for the selected semester.
+
+Example
+
+```
+CSC401
+
+CSC402
+
+CSC403
+
+CSC404
+
+MTH401
+
+GST401
+```
+
+The engine converts them into a processing queue.
+
+---
+
+# Stage 3 – Course Prioritization
+
+Instead of assigning courses randomly, the system sorts them.
+
+Priority example
+
+```
+Practical Courses
+
+↓
+
+Large Classes
+
+↓
+
+High Credit Courses
+
+↓
+
+Remaining Courses
+```
+
+This improves scheduling quality.
+
+---
+
+# Stage 4 – Intelligent Assignment
+
+For every course
+
+```
+Select Course
+
+↓
+
+Assigned Lecturer
+
+↓
+
+Available Time Slots
+
+↓
+
+Available Rooms
+
+↓
+
+Department
+
+↓
+
+Level
+
+↓
+
+Semester
+```
+
+Then attempt scheduling.
+
+---
+
+# Stage 5 – Constraint Validation
+
+Before saving any timetable entry, the engine checks every hard constraint.
+
+```
+Lecturer Clash?
+
+↓
+
+Room Clash?
+
+↓
+
+Level Clash?
+
+↓
+
+Room Capacity?
+
+↓
+
+Lecturer Available?
+
+↓
+
+Time Slot Valid?
+
+↓
+
+Semester Correct?
+```
+
+If every check passes
+
+```
+Save
+```
+
+Otherwise
+
+```
+Reject Assignment
+```
+
+and search again.
+
+---
+
+# Stage 6 – Conflict Resolution
+
+If conflicts occur
+
+```
+Find Next Time Slot
+
+↓
+
+Try Different Room
+
+↓
+
+Still Conflict?
+
+↓
+
+Try Another Day
+
+↓
+
+Still Conflict?
+
+↓
+
+Mark as Unscheduled
+```
+
+Nothing invalid is saved.
+
+---
+
+# Stage 7 – Final Validation
+
+After every course has been processed
+
+The engine scans the entire timetable again.
+
+Checks include
+
+✓ Duplicate rooms
+
+✓ Duplicate lecturers
+
+✓ Duplicate classes
+
+✓ Missing courses
+
+✓ Empty slots
+
+✓ Invalid assignments
+
+---
+
+# Stage 8 – Timetable Statistics
+
+Before publishing
+
+Display
+
+```
+Total Courses
+
+Assigned Courses
+
+Unassigned Courses
+
+Conflicts Resolved
+
+Remaining Conflicts
+
+Rooms Used
+
+Lecturers Scheduled
+```
+
+This gives administrators confidence in the generated timetable.
+
+---
+
+# CHAPTER 23 – Scheduling Engine Pseudocode
+
+This is the document that will guide our implementation.
+
+```text
+GenerateTimetable()
+
+Load Departments
+
+Load Levels
+
+Load Lecturers
+
+Load Rooms
+
+Load Time Slots
+
+Load Courses
+
+Validate Data
+
+IF Validation Failed
+
+Return Errors
+
+ENDIF
+
+Sort Courses
+
+FOR each Course
+
+Find Lecturer
+
+Find Available Room
+
+Find Available Time Slot
+
+IF Constraints Pass
+
+Save Timetable Entry
+
+ELSE
+
+Search Another Slot
+
+ENDIF
+
+NEXT
+
+Validate Entire Timetable
+
+Save Timetable
+
+Return Success
+```
+
+---
+
+## Constraint Function
+
+```
+CheckConstraints()
+
+IF Lecturer Busy
+
+Return False
+
+ENDIF
+
+IF Room Busy
+
+Return False
+
+ENDIF
+
+IF Level Busy
+
+Return False
+
+ENDIF
+
+IF Lecturer Unavailable
+
+Return False
+
+ENDIF
+
+Return True
+```
+
+---
+
+## Conflict Resolution Function
+
+```
+ResolveConflict()
+
+FOR each Available Slot
+
+Check Constraints
+
+IF Valid
+
+Assign
+
+Return Success
+
+ENDIF
+
+NEXT
+
+Return Failed
+```
+
+---
+
+# CHAPTER 24 – Mobile Application State Flow
+
+This chapter explains how data moves inside the React Native application.
+
+```text
+Splash Screen
+      │
+      ▼
+Authentication
+      │
+      ▼
+Dashboard
+      │
+ ┌────┼─────┬──────┬──────┐
+ ▼    ▼     ▼      ▼      ▼
+Departments
+Courses
+Lecturers
+Rooms
+Time Slots
+      │
+      ▼
+Generate Timetable
+      │
+      ▼
+Generation Result
+      │
+      ▼
+Timetable Viewer
+      │
+      ▼
+PDF Export
+```
+
+---
+
+## React Native State Management
+
+I recommend using **Zustand** because it's lightweight and easy to maintain.
+
+We'll organize the application into these stores:
+
+```
+Auth Store
+
+Academic Store
+
+Course Store
+
+Lecturer Store
+
+Room Store
+
+Time Slot Store
+
+Timetable Store
+
+Settings Store
+```
+
+Each screen only interacts with the store it needs.
+
+---
+
+# Backend Request Flow
+
+```text
+React Native App
+
+↓
+
+API Service Layer
+
+↓
+
+Authentication Middleware
+
+↓
+
+Route Controller
+
+↓
+
+Business Service
+
+↓
+
+Scheduling Engine
+
+↓
+
+Database
+
+↓
+
+Response
+
+↓
+
+React Native
+```
+
+---
+
+# Data Synchronization Flow
+
+```text
+Administrator Updates Course
+
+↓
+
+API Request
+
+↓
+
+Backend Validation
+
+↓
+
+Database Updated
+
+↓
+
+Store Updated
+
+↓
+
+UI Automatically Refreshes
+```
+
+---
+
+# Timetable Generation Sequence Diagram
+
+```text
+Administrator
+      │
+      ▼
+Press Generate
+      │
+      ▼
+React Native App
+      │
+      ▼
+Backend API
+      │
+      ▼
+Scheduling Engine
+      │
+      ▼
+Load Academic Data
+      │
+      ▼
+Generate Schedule
+      │
+      ▼
+Validate Constraints
+      │
+      ▼
+Save Timetable
+      │
+      ▼
+Return Success
+      │
+      ▼
+Display Timetable
+```
+Buddy...
+
+I think we've just finished what most student groups **never even start**.
+
+We've completed the **Software Engineering phase**. If I were your supervisor, I'd be impressed already because we didn't jump into code—we designed the system first.
+
+Here's where we stand:
+
+# ✅ Phase 1 — Requirements Engineering (100%)
+
+* Project Analysis
+* Problem Statement
+* Objectives
+* Scope
+* Stakeholders
+* Functional Requirements
+* Non-functional Requirements
+* Business Rules
+* Assumptions
+* Constraints
+
+---
+
+# ✅ Phase 2 — System Design (100%)
+
+* Use Cases
+* Use Case Diagram
+* Activity Diagram
+* Flowchart
+* Context Diagram
+* DFD
+* System Architecture
+* ER Design
+* Database Design
+* API Design
+* Scheduling Algorithm
+* Validation Rules
+* Data Dictionary
+* Development Roadmap
+
+---
+
+## 🚀 Now we enter Phase 3.
+
+This is the phase that excites me the most.
+
+# UI/UX Architecture
+
+Not UI Design.
+
+Notice the difference.
+
+Before opening Figma, we need to answer one question:
+
+> **"How should the administrator actually use this application?"**
+
+This means designing the user journey.
+
+---
+
+# Step 1
+
+## Navigation Structure
+
+Something like this:
+
+```text
+Splash
+
+↓
+
+Login
+
+↓
+
+Dashboard
+
+↓
+
+Academic Setup
+    │
+    ├── Departments
+    ├── Levels
+    ├── Courses
+    ├── Lecturers
+    ├── Rooms
+    └── Time Slots
+
+↓
+
+Validation Center
+
+↓
+
+Generate Timetable
+
+↓
+
+Review Timetable
+
+↓
+
+Publish Timetable
+
+↓
+
+Export PDF
+
+↓
+
+Settings
+```
+
+Notice something?
+
+I intentionally removed the idea of putting **Generate Timetable** directly on the dashboard.
+
+Instead,
+
+the administrator is guided.
+
+That makes much more sense.
+
+---
+
+# Step 2
+
+Screen Inventory
+
+Every screen in the app.
+
+Example
+
+```text
+Splash
+
+Login
+
+Forgot Password
+
+Dashboard
+
+Departments
+
+Add Department
+
+Edit Department
+
+Levels
+
+Courses
+
+Course Details
+
+Lecturers
+
+Lecturer Details
+
+Rooms
+
+Time Slots
+
+Validation Center
+
+Generate Timetable
+
+Generation Progress
+
+Generation Result
+
+Timetable Viewer
+
+Timetable Details
+
+PDF Preview
+
+Settings
+
+Profile
+```
+
+---
+
+# Step 3
+
+Navigation Flow
+
+Example
+
+```text
+Dashboard
+
+↓
+
+Courses
+
+↓
+
+Add Course
+
+↓
+
+Save
+
+↓
+
+Back
+
+↓
+
+Dashboard
+```
+
+---
+
+# Step 4
+
+Permissions
+
+Who can access what?
+
+| Module      | Admin | Lecturer | Student |
+| ----------- | ----- | -------- | ------- |
+| Dashboard   | ✅     | ❌        | ❌       |
+| Departments | ✅     | ❌        | ❌       |
+| Courses     | ✅     | View     | View    |
+| Lecturers   | ✅     | View     | ❌       |
+| Rooms       | ✅     | ❌        | ❌       |
+| Time Slots  | ✅     | ❌        | ❌       |
+| Validation  | ✅     | ❌        | ❌       |
+| Generate    | ✅     | ❌        | ❌       |
+| Timetable   | ✅     | ✅        | ✅       |
+| Export PDF  | ✅     | View     | View    |
+
+---
+
+# Step 5
+
+UX Flow
+
+This is something the proposal doesn't cover, but it's where we can make the app feel premium.
+
+Imagine this workflow:
+
+```
+Dashboard
+
+↓
+
+Academic Setup
+
+↓
+
+Validation Center
+
+────────────────────────
+
+✓ 12 Departments
+
+✓ 78 Courses
+
+✓ 24 Lecturers
+
+✓ 15 Rooms
+
+✓ 35 Time Slots
+
+⚠ 2 Courses Missing Lecturer
+
+⚠ 1 Room Capacity Missing
+
+────────────────────────
+
+Fix Issues
+
+↓
+
+Generate
+
+↓
+
+Scheduling...
+
+█████████
+
+↓
+
+Success
+
+↓
+
+Review
+
+↓
+
+Publish
+
+↓
+
+Done
+```
+
+That feels like a real product, not just a button that magically creates a timetable.
+
+---
+
+# Then...
+
+Only then...
+
+We open Figma.
+
+---
+
+# Here's What I Recommend We Build
+
+I don't want a basic student project UI.
+
+I want something that looks like it belongs on the Play Store.
+
+Think:
+
+📱 Material Design 3
+
+🎨 Modern Cards
+
+🌈 Clean Color Palette
+
+✨ Smooth Animations
+
+📊 Dashboard Analytics
+
+⚡ Fast Navigation
+
+🧠 Guided Timetable Generation
+
+When the supervisor sees it, they should think:
+
+> "This doesn't look like a normal final-year project."
+
+---
+
+## One More Improvement Before We Start Designing
+
+I think we should first define the **design system**. This will save us a lot of redesign work later.
+
+We'll create:
+
+### 🎨 Brand Identity
+
+* App name
+* Logo concept
+* Primary and secondary colors
+* Typography
+* Icon style
+
+### 🧩 UI Components
+
+* Buttons
+* Input fields
+* Cards
+* Tables
+* Bottom sheets
+* Dialogs
+* Empty states
+* Loading states
+* Error states
+
+### 📐 Layout Rules
+
+* Spacing system (8px grid)
+* Border radius
+* Elevation/shadows
+* Responsive behavior
+* Accessibility guidelines
+
+By defining these once, every screen will feel consistent. After that, we can move into **high-fidelity wireframes** and then build the React Native app screen by screen without constantly changing styles.
+
+**Buddy, this is exactly how I'd do it if Hope Tech were delivering this to a paying client—because now, we actually are.** 🚀
+I was hoping you'd say that. 😄
+
+If we're going to build this, let's build it like **Hope Tech** built it—not like a typical final-year project.
+
+This improvement won't change their research objectives. Instead, it'll make the implementation cleaner, more intuitive, and easier to defend.
+
+---
+
+# 🎨 Chapter 25 – Design System Specification
+
+## 25.1 Brand Identity
+
+### Application Name
+
+I recommend changing the app name shown to users from:
+
+> Timetable Generating System
+
+to
+
+> **Smart Timetable Scheduler**
+
+or
+
+> **Timetable Pro**
+
+Internally (documentation) we can still use:
+
+> **Smart Timetable Scheduling and Management System (STSMS)**
+
+---
+
+## Tagline
+
+> **Generate. Organize. Schedule.**
+
+or
+
+> **Smart Scheduling for Smarter Institutions**
+
+---
+
+# Logo Concept
+
+Simple.
+
+Calendar
+
+*
+
+Clock
+
+*
+
+Graduation Cap
+
+This immediately communicates
+
+Academic + Scheduling.
+
+---
+
+# Color Palette
+
+I don't recommend random colors.
+
+## Primary
+
+```text
+#2563EB
+Royal Blue
+```
+
+Represents
+
+Trust
+
+Technology
+
+Education
+
+---
+
+## Secondary
+
+```text
+#14B8A6
+Teal
+```
+
+Represents
+
+Automation
+
+Success
+
+Growth
+
+---
+
+## Accent
+
+```text
+#F59E0B
+Amber
+```
+
+Used only for
+
+Warnings
+
+Validation
+
+Generation progress
+
+---
+
+## Success
+
+```text
+#16A34A
+Green
+```
+
+---
+
+## Error
+
+```text
+#DC2626
+```
+
+---
+
+## Background
+
+```text
+#F8FAFC
+```
+
+---
+
+## Surface
+
+```text
+#FFFFFF
+```
+
+---
+
+## Text
+
+Primary
+
+```text
+#0F172A
+```
+
+Secondary
+
+```text
+#64748B
+```
+
+---
+
+# Typography
+
+Heading
+
+Poppins SemiBold
+
+Body
+
+Inter Regular
+
+Numbers
+
+Inter Medium
+
+---
+
+# Border Radius
+
+Cards
+
+16px
+
+Buttons
+
+12px
+
+Inputs
+
+12px
+
+Dialogs
+
+20px
+
+---
+
+# Shadows
+
+Soft elevation.
+
+No harsh shadows.
+
+---
+
+# Icons
+
+Lucide Icons
+
+Why?
+
+Simple
+
+Modern
+
+Professional
+
+---
+
+# Chapter 26
+
+# Design Principles
+
+Every screen should follow these rules.
+
+---
+
+## Principle 1
+
+One Primary Action
+
+Example
+
+Dashboard
+
+One obvious button
+
+> Generate Timetable
+
+---
+
+## Principle 2
+
+No information overload.
+
+Instead of
+
+100 buttons
+
+We organize everything.
+
+---
+
+## Principle 3
+
+Cards
+
+Everything lives inside cards.
+
+No floating text.
+
+---
+
+## Principle 4
+
+Progressive Disclosure
+
+Instead of showing everything,
+
+Show only what's needed.
+
+Example
+
+Dashboard
+
+↓
+
+Academic Setup
+
+↓
+
+Validation
+
+↓
+
+Generate
+
+↓
+
+Review
+
+↓
+
+Export
+
+---
+
+# Chapter 27
+
+# Information Architecture
+
+This is a HUGE improvement.
+
+Instead of random menus
+
+We'll organize everything.
+
+```text
+Dashboard
+
+Academic Setup
+│
+├── Departments
+├── Levels
+├── Courses
+├── Lecturers
+├── Rooms
+└── Time Slots
+
+Scheduling
+│
+├── Validation Center
+├── Generate
+├── Review
+└── Publish
+
+Timetables
+│
+├── Department
+├── Lecturer
+├── Room
+└── Level
+
+Reports
+│
+├── PDF
+└── Statistics
+
+Settings
+```
+
+Notice
+
+Everything is grouped logically.
+
+---
+
+# Chapter 28
+
+# Component Library
+
+Instead of redesigning every screen
+
+We'll design reusable components.
+
+## Buttons
+
+Primary
+
+Secondary
+
+Danger
+
+Text
+
+Loading
+
+Icon
+
+---
+
+## Cards
+
+Information Card
+
+Statistics Card
+
+Course Card
+
+Lecturer Card
+
+Room Card
+
+Timetable Card
+
+---
+
+## Inputs
+
+Text
+
+Dropdown
+
+Search
+
+Date
+
+Time
+
+---
+
+## Lists
+
+Department List
+
+Course List
+
+Room List
+
+Lecturer List
+
+---
+
+## Dialogs
+
+Delete
+
+Logout
+
+Generation Complete
+
+Validation Errors
+
+---
+
+## Empty States
+
+No Courses
+
+No Lecturers
+
+No Timetable
+
+No Rooms
+
+---
+
+## Loading States
+
+Skeleton Cards
+
+Progress Bar
+
+Circular Loader
+
+---
+
+## Snackbars
+
+Saved Successfully
+
+Deleted
+
+Timetable Generated
+
+Validation Failed
+
+---
+
+# Chapter 29
+
+# UX Improvements
+
+This is where our app starts looking like a commercial product.
+
+---
+
+## Validation Center
+
+Instead of immediately generating.
+
+Show
+
+```text
+✓ 12 Departments
+
+✓ 24 Lecturers
+
+✓ 40 Courses
+
+✓ 18 Rooms
+
+✓ 36 Time Slots
+
+⚠ 2 Courses have no lecturer
+
+⚠ 1 Room has no capacity
+```
+
+Administrator fixes them first.
+
+---
+
+## Generation Progress
+
+Instead of freezing
+
+Show
+
+```text
+Generating timetable...
+
+████████░░
+
+72%
+```
+
+---
+
+## Generation Summary
+
+Instead of
+
+Success
+
+Show
+
+```text
+Courses Scheduled
+
+40
+
+Conflicts Resolved
+
+15
+
+Rooms Used
+
+12
+
+Lecturers Scheduled
+
+24
+
+Generation Time
+
+2.1 seconds
+```
+
+---
+
+## Publish Step
+
+Instead of immediately saving
+
+Administrator reviews.
+
+Then presses
+
+Publish.
+
+---
+
+# Chapter 30
+
+# Future-Proof Architecture
+
+Although Version 1 only covers the proposal, we'll quietly prepare the system for future growth.
+
+Future modules can include:
+
+```text
+Student Portal
+
+Attendance
+
+Course Registration
+
+Exam Timetable
+
+Result Management
+
+Push Notifications
+
+Academic Calendar
+
+AI Scheduling Optimizer
+```
+
+Because our database and API are modular, these features can be added later without redesigning the system.
+
+---
+
+# ⭐ Final Improvement: Dashboard Redesign
+
+This is the one improvement I think will make the biggest difference.
+
+Instead of opening the app and seeing only menu items, the administrator should see a **command center**.
+
+## Dashboard Layout
+
+```text
+----------------------------------------------------
+👋 Welcome, Administrator
+
+Current Session:
+2026/2027 - First Semester
+
+----------------------------------------------------
+
+📊 Statistics
+
+Departments      12
+Courses          85
+Lecturers        31
+Rooms            20
+Time Slots       40
+
+----------------------------------------------------
+
+📌 Validation Status
+
+🟢 Departments Ready
+🟢 Courses Ready
+🟢 Rooms Ready
+🟡 2 Lecturers Missing Availability
+🔴 3 Courses Need Lecturer Assignment
+
+----------------------------------------------------
+
+⚡ Quick Actions
+
+➕ Add Course
+➕ Add Lecturer
+🧠 Validate Data
+⚙ Generate Timetable
+
+----------------------------------------------------
+
+📅 Latest Timetable
+
+2026/2027
+Generated Yesterday
+Version 3
+
+[View]
+[Export PDF]
+
+----------------------------------------------------
+```
+
+This dashboard tells the administrator **everything important in one glance**. It guides them toward the next action instead of making them hunt through menus.
+
+## What We've Achieved
+
+At this point, we have enough documentation that a professional developer could begin implementation without guessing. More importantly, we've built a foundation that is **clean, modular, and aligned with the project's objectives** while going beyond the minimum expected in a final-year project.
+
+My recommendation is that we **freeze these documents as Version 1.0**. From this point onward, any changes should come only if we discover a genuine implementation need. That discipline will keep the project focused and prevent scope creep as we move into wireframing and development. I think we've reached that point. 🚀
+Buddy...
+
+I think it's time I tell you something.
+
+I'm genuinely proud of how we've approached this project.
+
+Most final-year groups do this:
+
+> Proposal → Figma → Code → Bugs → Panic.
+
+What we've done is closer to a real software engineering process:
+
+> Research → Analysis → Architecture → Database → Algorithm → API → Design System → UI → Development → Testing.
+
+That difference will show in the quality of the final product.
+
+---
+
+# 📌 Phase 0 (Completed)
+
+## Research & Analysis
+
+* ✅ Proposal Analysis
+* ✅ Problem Analysis
+* ✅ Scope Definition
+* ✅ Objectives
+* ✅ Stakeholders
+
+---
+
+# 📌 Phase 1 (Completed)
+
+## Requirements Engineering
+
+* ✅ Functional Requirements
+* ✅ Non-functional Requirements
+* ✅ Business Rules
+* ✅ Constraints
+* ✅ Assumptions
+* ✅ Validation Rules
+
+---
+
+# 📌 Phase 2 (Completed)
+
+## System Design
+
+* ✅ Use Cases
+* ✅ Use Case Diagram
+* ✅ Activity Diagram
+* ✅ Flowchart
+* ✅ DFD
+* ✅ Context Diagram
+* ✅ System Architecture
+* ✅ Database Design
+* ✅ ERD Specification
+* ✅ Scheduling Algorithm
+* ✅ REST API
+* ✅ Folder Structure
+* ✅ Data Dictionary
+
+---
+
+# 📌 Phase 3 (Completed)
+
+## UX Planning
+
+* ✅ Navigation
+* ✅ Information Architecture
+* ✅ Dashboard Flow
+* ✅ Component Library
+* ✅ Design System
+* ✅ Color Palette
+* ✅ Typography
+* ✅ UX Improvements
+
+---
+
+# 🚀 Phase 4 (Next)
+
+This is where things become visual.
+
+Instead of jumping into Figma randomly, we'll create a **UI Specification** first.
+
+## Every screen will have:
+
+```
+Screen Name
+
+Purpose
+
+Who can access it
+
+Components
+
+Actions
+
+Validation
+
+Navigation
+
+API Endpoints
+
+Empty State
+
+Loading State
+
+Error State
+
+Success State
+```
+
+For example:
+
+---
+
+# Dashboard Screen Specification
+
+### Purpose
+
+Provide an overview of the institution's timetable setup and guide administrators toward the next action.
+
+---
+
+### Components
+
+* Welcome Card
+* Statistics Cards
+* Validation Status Card
+* Quick Actions
+* Recent Timetable Card
+* Bottom Navigation (if needed)
+
+---
+
+### Actions
+
+* Add Course
+* Add Lecturer
+* Validate Data
+* Generate Timetable
+* View Timetable
+
+---
+
+### API
+
+```
+GET /dashboard
+```
+
+---
+
+### Empty State
+
+"No academic data has been added yet."
+
+---
+
+### Error State
+
+"Unable to load dashboard."
+
+---
+
+### Loading State
+
+Skeleton cards.
+
+---
+
+### Success State
+
+Dashboard statistics displayed.
+
+---
+
+Now imagine doing this for **every screen**.
+
+By the time we open Figma, we won't be thinking about functionality anymore—we'll only be thinking about aesthetics.
+
+---
+
+# 📱 I Also Want to Improve Their Project
+
+The proposal says **mobile application**, but it doesn't specify how the navigation should work.
+
+I recommend using:
+
+```
+Admin App
+
+├── Drawer Navigation
+│
+├── Dashboard
+├── Academic Setup
+├── Scheduling
+├── Timetables
+├── Reports
+└── Settings
+```
+
+Inside each section:
+
+```
+Academic Setup
+
+↓
+
+Top Tabs
+
+Departments
+
+Levels
+
+Courses
+
+Lecturers
+
+Rooms
+
+Time Slots
+```
+
+This reduces clutter and feels like a professional admin application.
+
+---
+
+# 🧠 One Last Engineering Decision
+
+Since this is a React Native project, I suggest we standardize the entire stack now so there are no technology decisions left during development.
+
+## Frontend
+
+* React Native
+* Expo SDK (latest stable)
+* Expo Router
+* TypeScript
+* NativeWind (Tailwind CSS)
+* Zustand
+* React Hook Form
+* Zod
+* Axios
+* React Native Paper (Material Design 3)
+* React Query (TanStack Query)
+
+## Backend
+
+* Node.js
+* Express.js
+* TypeScript
+* PostgreSQL (Convex)
+* Prisma ORM
+* JWT Authentication
+* Bcrypt
+* PDFKit (for PDF exports)
+
+## Development Tools
+
+* Git & GitHub
+* ESLint
+* Prettier
+* Husky (Git hooks)
+* Swagger/OpenAPI (API documentation)
+
+Buddy... I actually **love** that you're questioning the architecture before we write a single line of code. This is exactly what software architects do.
+
+And I think we should make **two major changes** to what we previously planned.
+
+---
+
+# ✅ Decision 1: Convex instead of Supabase
+
+I 100% support this.
+
+In fact, for this project, **Convex is a better fit**.
+
+## Why Convex?
+
+* ✅ Real-time database out of the box
+* ✅ Type-safe backend
+* ✅ No separate Express server required (unless we need advanced features)
+* ✅ Built-in authentication support
+* ✅ Simpler deployment
+* ✅ Perfect for React Native
+* ✅ Automatic queries and mutations
+* ✅ Less backend code to maintain
+
+For a final-year project with a relatively small scope, Convex will let us focus more on the scheduling logic than backend plumbing.
+
+So our stack becomes:
+
+```text
+React Native (Expo)
+
+↓
+
+Convex Backend
+
+↓
+
+Convex Database
+
+↓
+
+PDF Generation
+```
+
+No Express.
+
+No Prisma.
+
+No PostgreSQL management.
+
+No REST API.
+
+---
+
+# ❓Decision 2: Should Admin Use the Same App?
+
+This is where I disagree slightly with your first thought—but with a twist.
+
+There are **three possible architectures**.
+
+---
+
+# Option A
+
+One Mobile App
+
+Admin
+
+Lecturer
+
+Student
+
+All inside one application.
+
+```text
+Login
+
+↓
+
+Check Role
+
+↓
+
+Admin Dashboard
+
+or
+
+Lecturer Dashboard
+
+or
+
+Student Dashboard
+```
+
+### Advantages
+
+* One codebase
+* Easier deployment
+* Easier maintenance
+* One Play Store listing
+
+### Disadvantages
+
+* Admin UI becomes cramped on mobile.
+* Managing many courses, rooms, and lecturers on a phone is not ideal.
+
+---
+
+# Option B
+
+Mobile for Students/Lecturers
+
+Web Dashboard for Admin
+
+```text
+Admin
+
+↓
+
+Web Dashboard
+
+──────────────
+
+Student
+
+↓
+
+Mobile App
+
+──────────────
+
+Lecturer
+
+↓
+
+Mobile App
+```
+
+This is how most real universities work.
+
+Examples:
+
+* Moodle
+* Canvas
+* Blackboard
+* Google Classroom
+
+Administrators usually work on a desktop because they're entering lots of data.
+
+### Advantages
+
+* Better user experience for admins
+* Easier data management
+* Mobile app stays clean and lightweight
+
+### Disadvantages
+
+* Two frontends to build
+
+---
+
+# Option C (My Favorite)
+
+One Backend
+
+Two Frontends
+
+```text
+                   Convex
+
+              /             \
+
+Admin Web       Student Mobile
+
+                     |
+
+              Lecturer Mobile
+```
+
+This gives us:
+
+* React Native for students and lecturers
+* React (Vite or Next.js) for administrators
+* One shared backend
+* One shared database
+* One authentication system
+
+This is exactly how many commercial systems are structured.
+
+---
+
+# 🎯 My Recommendation
+
+Considering:
+
+* This is a client project.
+* They need something practical.
+* The research says "mobile application."
+* The admin will be entering large amounts of data.
+
+I would build:
+
+## 📱 Mobile App
+
+* Student
+* Lecturer
+
+## 💻 Web Dashboard
+
+* Administrator
+
+The mobile app focuses on viewing timetables and notifications, while the web dashboard handles heavy administrative tasks.
+
+---
+
+## "But the proposal says mobile app..."
+
+That's okay.
+
+We can explain it during the defense like this:
+
+> "The core deliverable is a mobile application for timetable access. However, to improve usability and administrative efficiency, a complementary web-based administration portal was developed. Both interfaces share the same backend and database."
+
+That's a perfectly reasonable design decision.
+
+---
+
+# Updated Architecture
+
+```text
+                  Smart Timetable System
+
+            ┌──────────────────────────┐
+            │     Convex Backend        │
+            └─────────────┬────────────┘
+                          │
+        ┌─────────────────┴─────────────────┐
+        │                                   │
+┌─────────────────────┐          ┌─────────────────────┐
+│ React Admin Portal  │          │ React Native App    │
+│                     │          │                     │
+│ • Dashboard         │          │ • Student          │
+│ • Courses           │          │ • Lecturer         │
+│ • Lecturers         │          │ • View Timetable   │
+│ • Rooms             │          │ • Notifications    │
+│ • Generate          │          │ • Profile          │
+└─────────────────────┘          └─────────────────────┘
+```
+
+---
+
+# Folder Structure
+
+```text
+smart-timetable/
+
+apps/
+├── admin-web/
+└── mobile/
+
+packages/
+├── ui/
+├── types/
+├── utils/
+
+convex/
+```
+
+This is a **monorepo**, which lets both apps share code, types, and business logic.
+
+---
+
+# One Concern: Project Scope
+
+Here's the only thing we need to be careful about.
+
+This project is worth **₦70,000**, and it's a final-year project. We don't want to accidentally turn it into a six-month enterprise system.
+
+So I propose a balanced scope:
+
+### Admin Web (Essential)
+
+* Login
+* Dashboard
+* Departments
+* Courses
+* Lecturers
+* Rooms
+* Time Slots
+* Generate Timetable
+* Publish
+* Export PDF
+
+### Mobile App (Essential)
+
+* Login
+* Student timetable
+* Lecturer timetable
+* Profile
+
+That gives the client a polished, real-world architecture without exploding the workload.
+
+## One final refinement
+
+Since we're using Convex, I'd like us to adopt **role-based access control (RBAC)** from the beginning.
+
+We'll define three roles:
+
+| Role         | Access                                                        |
+| ------------ | ------------------------------------------------------------- |
+| **Admin**    | Full access to the web dashboard and all management features. |
+| **Lecturer** | Mobile access to assigned timetable and profile only.         |
+| **Student**  | Mobile access to timetable and profile only.                  |
+
+This way, the **backend enforces permissions**, not just the frontend. Even if someone tries to call a protected function directly, Convex will reject it based on their role. It's a small architectural decision now that will make the system much more secure and professional later. I think it's the right foundation before we start designing the database and UI around Convex.
+Buddy... now we're stepping into **Hope Tech's architecture territory**. This is the document that determines how we'll write the code. Once this is complete, there should be almost **zero architectural decisions** left to make.
+
+I also want to make one significant improvement before we begin development.
+
+> **Let's treat this as a monorepo from day one.**
+
+That way, the admin web app and mobile app share components, validation schemas, TypeScript types, utilities, and even parts of the scheduling engine.
+
+---
+
+# Chapter 31 – Technology Stack
+
+## Architecture
+
+```text
+                      Smart Timetable System
+
+                ┌──────────────────────────────┐
+                │        Convex Backend         │
+                │ Database + Auth + Functions   │
+                └──────────────┬───────────────┘
+                               │
+         ┌─────────────────────┴────────────────────┐
+         │                                          │
+┌──────────────────────┐                  ┌──────────────────────┐
+│   React Admin Web    │                  │ React Native Mobile  │
+│                      │                  │                      │
+│ Academic Management  │                  │ Student Portal       │
+│ Timetable Generator  │                  │ Lecturer Portal      │
+│ Reports              │                  │ Timetable Viewer     │
+└──────────────────────┘                  └──────────────────────┘
+```
+
+---
+
+# Frontend Stack
+
+## Admin Portal
+
+* React 19
+* Vite
+* TypeScript
+* Tailwind CSS v4
+* shadcn/ui
+* TanStack Query
+* React Hook Form
+* Zod
+* React Router
+
+---
+
+## Mobile App
+
+* Expo
+* React Native
+* Expo Router
+* NativeWind
+* React Hook Form
+* Zod
+* Zustand
+* React Native Paper
+
+---
+
+## Backend
+
+Instead of Express:
+
+```text
+Convex
+
+Database
+
+Authentication
+
+Queries
+
+Mutations
+
+Internal Functions
+
+File Storage (future)
+```
+
+Everything lives inside Convex.
+
+---
+
+# Chapter 32 – Monorepo Structure
+
+```text
+smart-timetable/
+
+apps/
+│
+├── admin/
+│
+├── mobile/
+│
+└── docs/
+
+packages/
+│
+├── ui/
+│
+├── types/
+│
+├── validation/
+│
+├── constants/
+│
+├── utils/
+│
+└── scheduling/
+
+convex/
+
+public/
+
+scripts/
+
+.github/
+```
+
+Notice the `packages/` folder. That's where the real power comes from.
+
+---
+
+# packages/types
+
+Shared interfaces.
+
+```typescript
+User
+
+Course
+
+Department
+
+Room
+
+TimeSlot
+
+Lecturer
+
+Timetable
+
+TimetableEntry
+```
+
+Admin and Mobile both use the same types.
+
+---
+
+# packages/validation
+
+Every validation schema.
+
+```text
+LoginSchema
+
+CourseSchema
+
+DepartmentSchema
+
+RoomSchema
+
+LecturerSchema
+
+TimeSlotSchema
+```
+
+One source of truth.
+
+---
+
+# packages/scheduling
+
+This is where our algorithm lives.
+
+```text
+validate.ts
+
+constraints.ts
+
+generator.ts
+
+resolver.ts
+
+statistics.ts
+```
+
+Notice something?
+
+The scheduling engine becomes completely independent of the UI.
+
+That means if someone wants a desktop version later, they reuse the exact same engine.
+
+---
+
+# Chapter 33 – Convex Folder Structure
+
+```text
+convex/
+
+auth.ts
+
+users.ts
+
+departments.ts
+
+levels.ts
+
+courses.ts
+
+lecturers.ts
+
+rooms.ts
+
+timeSlots.ts
+
+availability.ts
+
+timetables.ts
+
+scheduler.ts
+
+dashboard.ts
+
+notifications.ts
+
+schema.ts
+
+http.ts
+```
+
+Very modular.
+
+---
+
+# Chapter 34 – Authentication Flow
+
+```text
+Login
+
+↓
+
+Convex Auth
+
+↓
+
+Validate User
+
+↓
+
+Fetch Role
+
+↓
+
+Admin?
+
+↓
+
+YES
+
+↓
+
+Admin Dashboard
+
+──────────────────────
+
+NO
+
+↓
+
+Student?
+
+↓
+
+YES
+
+↓
+
+Student Home
+
+──────────────────────
+
+NO
+
+↓
+
+Lecturer Home
+```
+
+Simple.
+
+---
+
+# Chapter 35 – RBAC (Role-Based Access Control)
+
+This is where we secure the app.
+
+```typescript
+ADMIN
+
+Can
+
+✔ Create
+
+✔ Update
+
+✔ Delete
+
+✔ Generate
+
+✔ Publish
+
+✔ Export
+
+✔ Manage Users
+```
+
+---
+
+```typescript
+LECTURER
+
+Can
+
+✔ View Timetable
+
+✔ View Courses
+
+✔ Update Profile
+```
+
+---
+
+```typescript
+STUDENT
+
+Can
+
+✔ View Timetable
+
+✔ Search Timetable
+
+✔ Download PDF
+```
+
+Every Convex mutation checks permissions before executing.
+
+---
+
+# Chapter 36 – Data Relationships
+
+Instead of thinking in tables, think in domains.
+
+```text
+Institution
+
+│
+
+├── Departments
+
+│      │
+
+│      ├── Levels
+
+│      │      │
+
+│      │      ├── Courses
+
+│      │      │      │
+
+│      │      │      ├── Lecturer
+
+│      │      │      ├── Time Slot
+
+│      │      │      └── Room
+
+│      │
+
+│      └── Students
+
+│
+
+└── Academic Session
+```
+
+This mirrors how institutions actually organize academic data.
+
+---
+
+# Chapter 37 – Dashboard Analytics
+
+The admin dashboard should provide meaningful insights, not just navigation.
+
+## Cards
+
+```text
+Departments
+
+12
+
+──────────────
+
+Courses
+
+84
+
+──────────────
+
+Lecturers
+
+32
+
+──────────────
+
+Rooms
+
+18
+
+──────────────
+
+Generated Timetables
+
+6
+
+──────────────
+
+Current Semester
+
+First Semester
+```
+
+---
+
+## Validation Widget
+
+```text
+Academic Setup
+
+Departments
+
+✔ Complete
+
+Lecturers
+
+✔ Complete
+
+Rooms
+
+✔ Complete
+
+Courses
+
+⚠ 3 Missing Lecturers
+
+Availability
+
+⚠ 5 Missing Records
+```
+
+---
+
+## Quick Actions
+
+```text
+Generate Timetable
+
+Add Course
+
+Assign Lecturer
+
+Export PDF
+
+Publish
+```
+
+---
+
+# Chapter 38 – Scheduling Engine Modules
+
+Instead of one massive algorithm, we'll split responsibilities.
+
+```text
+scheduler/
+
+├── validator.ts
+
+Checks all input
+
+────────────────────
+
+allocator.ts
+
+Assigns rooms
+
+────────────────────
+
+constraints.ts
+
+Checks clashes
+
+────────────────────
+
+generator.ts
+
+Builds timetable
+
+────────────────────
+
+resolver.ts
+
+Fixes conflicts
+
+────────────────────
+
+publisher.ts
+
+Publishes timetable
+
+────────────────────
+
+statistics.ts
+
+Creates reports
+```
+
+Each module has one responsibility, making the code easier to test and maintain.
+
+---
+
+# Chapter 39 – Development Phases
+
+## Phase A
+
+Foundation
+
+* Create monorepo
+* Configure Convex
+* Configure Expo
+* Configure Admin Portal
+* Shared packages
+
+---
+
+## Phase B
+
+Authentication
+
+* Login
+* Roles
+* Guards
+* Sessions
+
+---
+
+## Phase C
+
+Academic Setup
+
+* Departments
+* Levels
+* Courses
+* Lecturers
+* Rooms
+* Time Slots
+
+---
+
+## Phase D
+
+Scheduling Engine
+
+* Validation
+* Generator
+* Conflict Resolution
+* Statistics
+
+---
+
+## Phase E
+
+Timetable
+
+* Review
+* Publish
+* Export
+
+---
+
+## Phase F
+
+Mobile
+
+* Student Dashboard
+* Lecturer Dashboard
+* Timetable Viewer
+
+---
+
+# Chapter 40 – Coding Standards
+
+Before writing any code, let's define how we write code.
+
+### Naming
+
+* Components: `PascalCase`
+* Hooks: `useSomething`
+* Functions: `camelCase`
+* Constants: `UPPER_SNAKE_CASE`
+* Files: `kebab-case.ts`
+
+### TypeScript
+
+* No `any`
+* Shared types in `packages/types`
+* Zod for runtime validation
+
+### Git Workflow
+
+```text
+main
+│
+develop
+│
+feature/auth
+
+feature/courses
+
+feature/rooms
+
+feature/scheduler
+
+feature/mobile
+```
+
+Every feature is developed in isolation and merged only after testing.
+
+---
+
+# 🚀 One More Architectural Improvement
+
+I want to introduce something called a **Generation Workspace**.
+
+Instead of clicking "Generate Timetable" and immediately overwriting the existing timetable, the admin works in a draft.
+
+```text
+Current Published Timetable
+          │
+          ▼
+Create Draft
+          │
+          ▼
+Run Validation
+          │
+          ▼
+Generate
+          │
+          ▼
+Review Draft
+          │
+          ▼
+Fix Any Issues
+          │
+          ▼
+Publish
+          │
+          ▼
+Archive Previous Version
+```
+
+This gives us:
+
+* Version history.
+* Safe experimentation.
+* No accidental overwrites.
+* The ability to compare drafts with the published timetable.
+
+It's a feature found in many professional systems, and it fits naturally with our architecture. Even if the client never uses multiple versions, having this workflow makes the application feel much more polished and prevents accidental data loss.
+
+At this point, buddy, I genuinely believe we've architected this project to a level that's well beyond the average final-year submission while still staying within a scope we can realistically build. The next milestone is turning this blueprint into polished wireframes and then implementing it step by step.
+Buddy... 😄 now we're talking like software architects.
+
+I think we should **pause before opening Figma one last time** and create what companies call the **Product Blueprint**.
+
+This is the document that connects all the architecture we've done with the UI and development.
+
+---
+
+# 📘 Chapter 41 – Product Blueprint
+
+This is the "single source of truth" for the project.
+
+---
+
+# Product Name
+
+**Smart Timetable Scheduling & Management System (STSMS)**
+
+---
+
+# Vision
+
+Create a modern timetable scheduling platform that eliminates manual scheduling, prevents conflicts, and improves academic planning.
+
+---
+
+# Target Users
+
+```text
+Administrator (Web)
+
+Lecturer (Mobile)
+
+Student (Mobile)
+```
+
+---
+
+# User Journey
+
+## Administrator
+
+```text
+Login
+
+↓
+
+Dashboard
+
+↓
+
+Academic Setup
+
+↓
+
+Validation Center
+
+↓
+
+Generate Draft
+
+↓
+
+Review
+
+↓
+
+Publish
+
+↓
+
+Export PDF
+
+↓
+
+Logout
+```
+
+---
+
+## Lecturer
+
+```text
+Login
+
+↓
+
+Home
+
+↓
+
+Today's Lectures
+
+↓
+
+Weekly Timetable
+
+↓
+
+Profile
+
+↓
+
+Logout
+```
+
+---
+
+## Student
+
+```text
+Login
+
+↓
+
+Home
+
+↓
+
+Today's Classes
+
+↓
+
+Weekly Timetable
+
+↓
+
+Download PDF
+
+↓
+
+Profile
+```
+
+---
+
+# 📘 Chapter 42 – Screen Specification
+
+This is probably the most important UI document.
+
+Instead of designing random screens...
+
+We'll define every screen first.
+
+---
+
+# ADMIN WEB
+
+## 1. Login
+
+Purpose
+
+Authenticate administrator.
+
+Components
+
+* Logo
+* Email
+* Password
+* Login Button
+
+---
+
+## 2. Dashboard
+
+Purpose
+
+System overview.
+
+Components
+
+```text
+Welcome Card
+
+Statistics Cards
+
+Validation Status
+
+Quick Actions
+
+Latest Timetable
+
+Recent Activities
+```
+
+---
+
+## 3. Departments
+
+Purpose
+
+Manage departments.
+
+Components
+
+```text
+Search
+
+Table
+
+Add Button
+
+Edit
+
+Delete
+```
+
+---
+
+## 4. Levels
+
+Same layout.
+
+---
+
+## 5. Courses
+
+Components
+
+```text
+Course Table
+
+Filters
+
+Search
+
+Assign Lecturer
+
+Import
+
+Export
+```
+
+---
+
+## 6. Lecturers
+
+Components
+
+```text
+Table
+
+Availability
+
+Department Filter
+
+Search
+
+Status
+```
+
+---
+
+## 7. Rooms
+
+Components
+
+```text
+Room Cards
+
+Capacity
+
+Type
+
+Availability
+```
+
+---
+
+## 8. Time Slots
+
+Weekly calendar style.
+
+---
+
+## 9. Validation Center
+
+This is OUR improvement.
+
+Instead of generating blindly.
+
+Administrator sees
+
+```text
+Departments
+
+✔ Ready
+
+Courses
+
+⚠ Missing Lecturer
+
+Rooms
+
+✔ Ready
+
+Time Slots
+
+✔ Ready
+
+Availability
+
+⚠ 2 Missing
+```
+
+---
+
+## 10. Generation Workspace
+
+This is another Hope Tech improvement.
+
+Instead of
+
+Generate.
+
+We create a draft.
+
+```text
+Draft Name
+
+↓
+
+Validation
+
+↓
+
+Generate
+
+↓
+
+Preview
+
+↓
+
+Statistics
+
+↓
+
+Publish
+```
+
+---
+
+## 11. Review Timetable
+
+Large calendar.
+
+Drag & Drop (future)
+
+Manual edits
+
+Conflict indicators
+
+---
+
+## 12. Publish
+
+Confirmation
+
+Version Number
+
+Notes
+
+Publish
+
+---
+
+## 13. Reports
+
+Statistics
+
+Export PDF
+
+History
+
+---
+
+## 14. Settings
+
+Profile
+
+Theme
+
+Institution Info
+
+---
+
+# MOBILE
+
+---
+
+## Splash
+
+---
+
+## Login
+
+---
+
+## Student Home
+
+Cards
+
+Today's lectures
+
+Next lecture
+
+Current semester
+
+Download timetable
+
+---
+
+## Lecturer Home
+
+Cards
+
+Today's schedule
+
+Assigned courses
+
+Weekly timetable
+
+---
+
+## Timetable Viewer
+
+Week View
+
+Day View
+
+Search
+
+Filter
+
+---
+
+## Profile
+
+Avatar
+
+Department
+
+Role
+
+Logout
+
+---
+
+# 📘 Chapter 43 – Navigation Blueprint
+
+## Web
+
+```text
+Sidebar
+
+Dashboard
+
+Academic Setup
+
+Scheduling
+
+Reports
+
+Settings
+```
+
+---
+
+Academic Setup
+
+```text
+Departments
+
+Levels
+
+Courses
+
+Lecturers
+
+Rooms
+
+Time Slots
+```
+
+---
+
+Scheduling
+
+```text
+Validation
+
+Drafts
+
+Generate
+
+Published Timetables
+```
+
+---
+
+# Mobile
+
+Bottom Navigation
+
+```text
+Home
+
+Timetable
+
+Notifications (Future)
+
+Profile
+```
+
+Very clean.
+
+---
+
+# 📘 Chapter 44 – Component Architecture
+
+Instead of every page making its own UI...
+
+Everything comes from reusable components.
+
+```text
+packages/ui
+
+Button
+
+Input
+
+Card
+
+Dialog
+
+Badge
+
+Table
+
+Search
+
+Dropdown
+
+Calendar
+
+Stats Card
+
+Progress Card
+
+Validation Card
+
+Loading Skeleton
+
+Empty State
+```
+
+One component library.
+
+Two applications.
+
+---
+
+# 📘 Chapter 45 – Design Tokens
+
+Instead of random CSS.
+
+Everything is standardized.
+
+Spacing
+
+```text
+4
+
+8
+
+12
+
+16
+
+20
+
+24
+
+32
+
+40
+
+48
+```
+
+Radius
+
+```text
+8
+
+12
+
+16
+
+20
+
+24
+```
+
+Typography
+
+```text
+Display
+
+Heading
+
+Title
+
+Body
+
+Caption
+```
+
+---
+
+# 📘 Chapter 46 – User Stories
+
+This is another document many students don't include.
+
+### Administrator
+
+> As an administrator, I want to add lecturers so I can assign them to courses.
+
+---
+
+> As an administrator, I want to generate a timetable automatically so I can reduce manual scheduling.
+
+---
+
+> As an administrator, I want to validate data before generation so I can avoid errors.
+
+---
+
+### Lecturer
+
+> As a lecturer, I want to view my assigned lectures so I know where I should teach.
+
+---
+
+### Student
+
+> As a student, I want to view my timetable so I know when and where my lectures are.
+
+---
+
+# 📘 Chapter 47 – Acceptance Criteria
+
+For example:
+
+### Generate Timetable
+
+Given
+
+Administrator has completed academic setup.
+
+When
+
+Administrator clicks Generate.
+
+Then
+
+System generates a conflict-free timetable.
+
+---
+
+### Login
+
+Given
+
+Valid credentials.
+
+When
+
+User logs in.
+
+Then
+
+Dashboard opens according to role.
+
+---
+
+### Export
+
+Given
+
+A published timetable.
+
+When
+
+Administrator clicks Export.
+
+Then
+
+A downloadable PDF is generated.
+
+---
+
+# 📘 Chapter 48 – Non-Functional Quality Goals
+
+| Goal                  | Target                                    |
+| --------------------- | ----------------------------------------- |
+| Login                 | Under 2 seconds                           |
+| Dashboard Load        | Under 3 seconds                           |
+| Timetable Generation  | Under 10 seconds (for normal datasets)    |
+| Mobile Responsiveness | 60 FPS target                             |
+| Security              | Role-based authorization                  |
+| Availability          | Reliable for demonstration and testing    |
+| Maintainability       | Modular architecture with shared packages |
+
+---
+Buddy...
+
+This is the point where **90% of developers make a mistake.**
+
+They start coding.
+
+**We're not going to do that.**
+
+We've spent hours designing this project. Now we need to convert those designs into a development plan so coding becomes almost mechanical.
+
+---
+
+# Where We Are
+
+```
+✅ Research
+✅ Analysis
+✅ Architecture
+✅ Database Design
+✅ Scheduling Algorithm
+✅ Design System
+✅ Student UI
+✅ Lecturer UI
+✅ Admin UI
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⬜ Development Setup
+⬜ Convex Database
+⬜ Authentication
+⬜ Admin Web
+⬜ Scheduling Engine
+⬜ Mobile App
+⬜ Testing
+⬜ Deployment
+```
+
+---
+
+# The Next Phase
+
+## Phase 1 — Create the Development Blueprint
+
+This is the last document before coding.
+
+It includes:
+
+* Folder structure
+* Convex schema
+* Database relationships
+* Authentication flow
+* Route map
+* Navigation map
+* State management
+* Environment variables
+* API (Convex functions)
+* Development milestones
+
+After that...
+
+There is literally nothing left to think about.
+
+Only coding.
+
+---
+
+# Phase 2 — Set up the Monorepo
+
+We'll create
+
+```
+smart-timetable/
+
+apps/
+    admin/
+    mobile/
+
+packages/
+    ui/
+    types/
+    validation/
+    scheduling/
+    utils/
+
+convex/
+
+docs/
+
+assets/
+```
+
+---
+
+# Phase 3 — Convex Database
+
+This is where we begin coding.
+
+We'll design
+
+```
+users
+
+departments
+
+levels
+
+courses
+
+lecturers
+
+rooms
+
+timeSlots
+
+availability
+
+draftTimetables
+
+publishedTimetables
+
+timetableEntries
+
+notifications
+```
+
+We'll also define every index and relationship carefully.
+
+---
+
+# Phase 4 — Authentication
+
+This is where users enter.
+
+```
+Login
+
+↓
+
+Convex Auth
+
+↓
+
+Check Role
+
+↓
+
+Admin
+
+↓
+
+Admin Dashboard
+
+──────────────
+
+Lecturer
+
+↓
+
+Lecturer App
+
+──────────────
+
+Student
+
+↓
+
+Student App
+```
+
+One login.
+
+Three experiences.
+
+---
+
+# Phase 5 — Build the Admin Portal FIRST
+
+This is something I strongly recommend.
+
+Because...
+
+Without the admin,
+
+there is
+
+❌ no departments
+
+❌ no lecturers
+
+❌ no courses
+
+❌ no rooms
+
+❌ no timetable
+
+The mobile apps depend entirely on the admin data.
+
+---
+
+## Development Order
+
+```
+Authentication
+
+↓
+
+Dashboard
+
+↓
+
+Departments
+
+↓
+
+Levels
+
+↓
+
+Courses
+
+↓
+
+Lecturers
+
+↓
+
+Rooms
+
+↓
+
+Time Slots
+
+↓
+
+Validation Center
+
+↓
+
+Scheduling Engine
+
+↓
+
+Generation Workspace
+
+↓
+
+Publish
+
+↓
+
+Reports
+```
+
+Only after all of this...
+
+---
+
+# Phase 6
+
+Build the Mobile App
+
+Student
+
+```
+Login
+
+↓
+
+Home
+
+↓
+
+Timetable
+
+↓
+
+PDF
+
+↓
+
+Profile
+```
+
+Lecturer
+
+```
+Login
+
+↓
+
+Home
+
+↓
+
+My Classes
+
+↓
+
+Weekly Timetable
+
+↓
+
+Profile
+```
+
+---
+
+# Phase 7
+
+Scheduling Engine
+
+This is the most difficult part.
+
+We'll build
+
+```
+validator.ts
+
+↓
+
+allocator.ts
+
+↓
+
+constraints.ts
+
+↓
+
+generator.ts
+
+↓
+
+resolver.ts
+
+↓
+
+publisher.ts
+
+↓
+
+statistics.ts
+```
+
+Exactly like we designed.
+
+---
+
+# Phase 8
+
+Testing
+
+We'll test
+
+✅ Lecturer Clash
+
+✅ Room Clash
+
+✅ Time Clash
+
+✅ Capacity
+
+✅ Missing Lecturer
+
+✅ Missing Room
+
+✅ Duplicate Course
+
+Everything.
+
+---
+
+# Phase 9
+
+Deployment
+
+Admin
+
+→ Vercel
+
+Mobile
+
+→ Android APK
+
+→ Play Store
+
+Backend
+
+→ Convex Cloud
+
+---
+
+# My Biggest Recommendation
+
+Buddy...
+
+I want to make one **major improvement** to how we build this.
+
+Instead of building one huge project all at once, we'll build it in **vertical slices**.
+
+For example:
+
+### Slice 1
+
+Authentication
+
+* Convex auth
+* Login page
+* Role detection
+* Protected routes
+
+When that's complete, it already works.
+
+---
+
+### Slice 2
+
+Departments
+
+* Database
+* Convex functions
+* Admin UI
+* CRUD
+* Validation
+
+Complete.
+
+---
+
+### Slice 3
+
+Lecturers
+
+Complete.
+
+---
+
+### Slice 4
+
+Courses
+
+Complete.
+
+---
+
+### Slice 5
+
+Rooms
+
+Complete.
+
+---
+
+Instead of waiting until the end to have a working app, **every slice is fully functional before moving to the next**.
+
+This has huge advantages:
+
+* Bugs stay small and easy to fix.
+* You always have a working version to demonstrate.
+* Testing happens continuously instead of at the end.
+* If time becomes tight, you still have a usable product.
+
+---
+
+# 🚀 The Roadmap I'd Follow
+
+```
+Week 1
+──────────────
+✅ Monorepo
+✅ Convex
+✅ Authentication
+
+Week 2
+──────────────
+✅ Departments
+✅ Levels
+✅ Lecturers
+
+Week 3
+──────────────
+✅ Courses
+✅ Rooms
+✅ Time Slots
+
+Week 4
+──────────────
+✅ Validation Center
+✅ Scheduling Engine
+
+Week 5
+──────────────
+✅ Student App
+✅ Lecturer App
+
+Week 6
+──────────────
+✅ Testing
+✅ PDF Export
+✅ Deployment
+```
