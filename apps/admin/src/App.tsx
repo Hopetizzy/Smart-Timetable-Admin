@@ -41,6 +41,15 @@ function App() {
   const userProfile = useQuery(api.auth.me, token ? { token } : "skip");
   const logoutMutation = useMutation(api.auth.logout);
 
+  useEffect(() => {
+    if (token && userProfile === null) {
+      localStorage.removeItem("session_token");
+      localStorage.removeItem("user_name");
+      localStorage.removeItem("user_role");
+      setToken(null);
+    }
+  }, [token, userProfile]);
+
   const handleLogout = async () => {
     if (token) {
       try {
