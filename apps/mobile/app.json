@@ -19,8 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.hopetech.smarttimetable",
-      "versionCode": 1
+      "package": "com.hopetech.smarttimetable"
     },
     "web": {
       "output": "static",
