@@ -101,17 +101,62 @@ export const login = mutation({
     let user = null;
 
     if (args.matricNumber) {
-      // Student login using matric number
+      // Student login using matric number (try uppercase and raw)
+      const rawMatric = args.matricNumber.trim();
+      const upperMatric = rawMatric.toUpperCase();
+
       user = await ctx.db
         .query("users")
-        .withIndex("by_matric", (q) => q.eq("matricNumber", args.matricNumber))
+        .withIndex("by_matric", (q) => q.eq("matricNumber", upperMatric))
         .unique();
+
+      if (!user) {
+        user = await ctx.db
+          .query("users")
+          .withIndex("by_matric", (q) => q.eq("matricNumber", rawMatric))
+          .unique();
+      }
     } else if (args.email) {
-      // Admin/Lecturer login using email
+      // Admin/Lecturer login using email or staff ID
+      const rawInput = args.email.trim();
+      const lowerInput = rawInput.toLowerCase();
+
+      // Try lookup by lowercase email
       user = await ctx.db
         .query("users")
-        .withIndex("by_email", (q) => q.eq("email", args.email!))
+        .withIndex("by_email", (q) => q.eq("email", lowerInput))
         .unique();
+
+      // Fallback: Try lookup by staffId
+      if (!user) {
+        user = await ctx.db
+          .query("users")
+          .withIndex("by_staff", (q) => q.eq("staffId", rawInput))
+          .unique();
+      }
+
+      // Fallback 2: Check if lecturer exists in lecturers table but missing from users table
+      if (!user) {
+        const lecturerRecord = await ctx.db
+          .query("lecturers")
+          .withIndex("by_email", (q) => q.eq("email", lowerInput))
+          .unique();
+
+        if (lecturerRecord) {
+          const defaultHash = await hashPassword("password123");
+          const newUserId = await ctx.db.insert("users", {
+            fullName: lecturerRecord.name,
+            email: lecturerRecord.email,
+            passwordHash: defaultHash,
+            role: "lecturer",
+            departmentId: lecturerRecord.departmentId,
+            phone: lecturerRecord.phone,
+            createdAt: Date.now(),
+          });
+          await ctx.db.patch(lecturerRecord._id, { userId: newUserId });
+          user = await ctx.db.get(newUserId);
+        }
+      }
     }
 
     if (!user) {
@@ -359,6 +404,32 @@ export const seedUsers = mutation({
             session: "2023/2024 Session",
           });
         }
+      }
+    }
+
+    // Sync all lecturers in lecturers table to users table so all 4 lecturers can log in
+    const allLecturers = await ctx.db.query("lecturers").collect();
+    for (const lec of allLecturers) {
+      const cleanEmail = lec.email.trim().toLowerCase();
+      const existingUser = await ctx.db
+        .query("users")
+        .withIndex("by_email", (q) => q.eq("email", cleanEmail))
+        .unique();
+
+      if (!existingUser) {
+        const defaultHash = await hashPassword("password123");
+        const newUserId = await ctx.db.insert("users", {
+          fullName: lec.name,
+          email: cleanEmail,
+          passwordHash: defaultHash,
+          role: "lecturer",
+          departmentId: lec.departmentId,
+          phone: lec.phone,
+          createdAt: Date.now(),
+        });
+        await ctx.db.patch(lec._id, { userId: newUserId });
+      } else if (!lec.userId) {
+        await ctx.db.patch(lec._id, { userId: existingUser._id });
       }
     }
 

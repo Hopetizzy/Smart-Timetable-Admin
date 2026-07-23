@@ -1,17 +1,6 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
-import { getUserIdFromToken } from "./auth";
-
-// Stable salt for password hashing
-const SALT = "hope-tech-salt-123456";
-
-async function hashPassword(password: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(password + SALT);
-  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+import { getUserIdFromToken, hashPassword } from "./auth";
 
 async function verifyAdmin(ctx: any, token: string) {
   const userId = await getUserIdFromToken(ctx, token);
