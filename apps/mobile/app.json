@@ -2,6 +2,7 @@
   "expo": {
     "name": "Smart Timetable",
     "slug": "smart-timetable",
+    "owner": "hopetech",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -20,11 +21,6 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.hopetech.smarttimetable",
       "versionCode": 1
-    },
-    "extra": {
-      "eas": {
-        "projectId": "67480680-e24d-4a32-8ef8-1baedc09ce45"
-      }
     },
     "web": {
       "output": "static",
@@ -48,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "33728807-4e42-4717-ada4-4d8263ae9687"
+      }
     }
   }
 }
